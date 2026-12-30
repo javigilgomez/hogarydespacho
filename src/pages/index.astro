@@ -1,24 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostureDiagram from '../components/diagrams/PostureDiagram.astro';
 import AffiliateNotice from '../components/AffiliateNotice.astro';
 import { clusters, site, tools } from '../config/site';
 import { websiteSchema } from '../lib/schema';
 
 const description =
   'Guías de ergonomía, teletrabajo y mobiliario duradero para casas en España. Sillas EN 1335, escritorios elevables, luz de monitor y despachos de 8–10 m².';
+
+const photos: Record<string, { src: string; alt: string }> = {
+  'sillas-ergonomicas': {
+    src: '/images/guia-sillas.jpg',
+    alt: 'Silla ergonómica de malla verde salvia junto a un escritorio de roble y una pared de cal con luz de ventana',
+  },
+  'escritorios-elevables': {
+    src: '/images/guia-escritorio.jpg',
+    alt: 'Escritorio elevable de roble macizo con monitor ultrapanorámico en brazo articulado en un estudio luminoso',
+  },
+  'iluminacion-monitores': {
+    src: '/images/guia-luz.jpg',
+    alt: 'Escritorio de madera al atardecer iluminado por una barra de luz sobre el monitor y luz indirecta cálida',
+  },
+  'espacios-pequenos': {
+    src: '/images/guia-espacios.jpg',
+    alt: 'Rincón de despacho compacto integrado en un salón luminoso con estanterías de roble y acentos terracota',
+  },
+  'hogar-adaptado': {
+    src: '/images/hero-despacho.webp',
+    alt: 'Despacho en casa luminoso con mesa de roble, silla ergonómica, lámpara de cerámica y olivo de interior',
+  },
+};
 ---
 
 <BaseLayout
-  title={`${site.name}: ergonomía real para casas en España`}
+  title={site.name + ': ergonomía real para casas en España'}
   description={description}
   canonicalPath="/"
   jsonLd={websiteSchema()}
 >
-  <div class="wrap hero">
-    <div>
-      <p class="kicker">Cuaderno 01 · Teletrabajo en casa</p>
-      <h1>La espalda no se negocia con una silla de oferta.</h1>
+  <section class="wrap hero-mag">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Cuaderno 01 · Teletrabajo en casa</p>
+      <h1>La espalda <em>no se negocia</em> con una silla de oferta.</h1>
       <p class="lede">
         Hogar y Despacho es una revista práctica de interiorismo y ergonomía
         para pisos españoles. Medimos en centímetros, hablamos de la norma
@@ -29,17 +51,101 @@ const description =
         <a class="btn" href="/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/">Leer la guía de sillas</a>
         <a class="btn secondary" href="/herramientas/calculadora-ergonomica/">Calcular alturas</a>
       </div>
+      <div class="hero-meta">
+        <span>España</span>
+        <span>Medidas en cm</span>
+        <span>Cargas en kg</span>
+        <span>Norma EN 1335</span>
+      </div>
     </div>
-    <PostureDiagram />
-  </div>
+    <figure class="hero-figure">
+      <div class="frame">
+        <picture>
+          <source srcset="/images/hero-despacho.webp" type="image/webp" />
+          <img
+            src="/images/hero-despacho.jpg"
+            alt="Despacho en un piso español con luz mediterránea: mesa de roble, silla ergonómica de malla, cortinas de lino, lámpara de cerámica y olivo en maceta de barro"
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <figcaption class="hero-badge">
+        <strong>Luz natural, roble y postura</strong>
+        <span>Despacho en casa · Piso español</span>
+      </figcaption>
+    </figure>
+  </section>
 
-  <div class="wrap manifesto">
-    <p class="kicker">Manifiesto</p>
-    <blockquote>
-      Comprar una vez, ajustar con paciencia y descartar lo que destroza la
-      postura aunque el marketing lo llame gaming, premium o ergonómico.
-    </blockquote>
-  </div>
+  <section class="manifesto">
+    <div class="wrap manifesto-inner">
+      <p class="kicker">Manifiesto</p>
+      <blockquote>
+        Comprar una vez, ajustar con paciencia y descartar lo que destroza la
+        postura aunque el marketing lo llame gaming, premium o ergonómico.
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Guías destacadas</h2>
+      <span>Lectura larga</span>
+    </div>
+    <div class="photo-grid">
+      {
+        clusters.map((cluster) => (
+          <a class="photo-card" href={cluster.guideHref}>
+            <div class="thumb">
+              <picture>
+                <source srcset={photos[cluster.slug].src.replace('.jpg', '.webp')} type="image/webp" />
+                <img src={photos[cluster.slug].src} alt={photos[cluster.slug].alt} width="1152" height="864" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="body">
+              <p class="kicker">{cluster.title}</p>
+              <h3>{cluster.guideTitle}</h3>
+              <p class="muted">{cluster.summary}</p>
+              <span class="more">Leer la guía →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="forest-band">
+    <div class="wrap forest-inner">
+      <div>
+        <p class="kicker">Herramientas · Cálculo en cm</p>
+        <h2>Antes de comprar, mide.</h2>
+        <p>
+          Dos utilidades ligeras, en el navegador, para pasar de la intuición a
+          centímetros. No guardan datos ni sustituyen una valoración presencial.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="/herramientas/">Ver todas las herramientas</a>
+        </div>
+      </div>
+      <div class="forest-tools">
+        {
+          tools.map((tool, i) => (
+            <a class="forest-tool" href={tool.href}>
+              <span class="num">0{i + 1}</span>
+              <span>
+                <h3>{tool.title}</h3>
+                <p>{tool.summary}</p>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="wrap section">
     <div class="section-head">
@@ -50,50 +156,13 @@ const description =
       {
         clusters.map((cluster) => (
           <a class="cluster-row" href={cluster.href}>
+            <img src={photos[cluster.slug].src.replace('.jpg', '.webp')} alt="" width="300" height="225" loading="lazy" decoding="async" />
             <span class="kicker">{cluster.kicker}</span>
             <div>
               <h3>{cluster.title}</h3>
               <p>{cluster.summary}</p>
             </div>
-            <span class="go">Abrir</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>Guías destacadas</h2>
-      <span>Lectura larga</span>
-    </div>
-    <div class="guide-grid">
-      {
-        clusters.map((cluster) => (
-          <article class="guide-teaser">
-            <p class="kicker">{cluster.title}</p>
-            <a href={cluster.guideHref}>
-              <h3>{cluster.guideTitle}</h3>
-            </a>
-            <p class="muted">{cluster.summary}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>Herramientas</h2>
-      <span>Cálculo en cm</span>
-    </div>
-    <div class="tools-band">
-      {
-        tools.map((tool) => (
-          <a class="tool-link" href={tool.href}>
-            <p class="kicker">Interactiva</p>
-            <h3>{tool.title}</h3>
-            <p class="muted">{tool.summary}</p>
+            <span class="go">Abrir →</span>
           </a>
         ))
       }

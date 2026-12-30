@@ -1,0 +1,13 @@
+---
+interface Props { class?: string; tone?: 'green' | 'light'; }
+const { class: cls = '', tone = 'green' } = Astro.props;
+const bg = tone === 'green' ? '#1E3A32' : '#27483E';
+---
+<svg class={cls} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="14" fill={bg}></rect>
+  <path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"></path>
+  <path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"></path>
+  <path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"></path>
+  <path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"></path>
+  <path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"></path>
+</svg>

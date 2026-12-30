@@ -1,4 +1,5 @@
 ---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateNotice from '../../components/AffiliateNotice.astro';
@@ -18,7 +19,8 @@ const crumbs = [
   jsonLd={breadcrumbSchema(crumbs)}
 >
   <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Espacios pequeños' }]} />
-  <div class="wrap page-intro">
+  <div class="wrap hub-hero">
+    <div class="page-intro">
     <p class="kicker">04 · 8–10 m²</p>
     <h1>Espacios pequeños</h1>
     <p class="lede">
@@ -27,6 +29,8 @@ const crumbs = [
       <span class="measure">160 × 80 cm</span> puede ser ergonómica sobre el
       papel e inhabitable junto a una cama de 135.
     </p>
+  </div>
+    <EditorialPhoto src="/images/guia-espacios.jpg" alt="Rincón de despacho compacto integrado en un salón luminoso con estanterías de roble y acentos terracota" caption="Rincón de trabajo en el salón · Estanterías de roble" eager />
   </div>
   <div class="wrap">
     <RoomDiagram />

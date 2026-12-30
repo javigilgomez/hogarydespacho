@@ -1,42 +1,41 @@
 ---
 import { clusters, site } from '../config/site';
+import Logo from './Logo.astro';
 
 const path = Astro.url.pathname;
+const links = [
+  ...clusters.map((c) => ({ href: c.href, title: c.title })),
+  { href: '/herramientas/', title: 'Herramientas' },
+  { href: '/como-analizamos/', title: 'Método' },
+];
+const current = (href: string) =>
+  href === '/como-analizamos/' ? path === href : path.startsWith(href);
 ---
 
 <header class="site-header">
-  <div class="wrap">
-    <div class="masthead">
-      <a class="brand" href="/">
-        <span class="brand-kicker">Revista de interiorismo y ergonomía</span>
+  <div class="wrap header-bar">
+    <a class="brand" href="/" aria-label={site.name + ' · Inicio'}>
+      <Logo class="brand-mark" />
+      <span class="brand-text">
         <span class="brand-name">{site.name}</span>
-        <p class="brand-line">{site.tagline}</p>
-      </a>
-      <p class="issue">España · {site.domain}<br />Medidas en cm · cargas en kg</p>
-    </div>
-    <nav class="nav" aria-label="Principal">
-      {
-        clusters.map((cluster) => (
-          <a
-            href={cluster.href}
-            aria-current={path.startsWith(cluster.href) ? 'page' : undefined}
-          >
-            {cluster.title}
-          </a>
-        ))
-      }
-      <a
-        href="/herramientas/"
-        aria-current={path.startsWith('/herramientas/') ? 'page' : undefined}
-      >
-        Herramientas
-      </a>
-      <a
-        href="/como-analizamos/"
-        aria-current={path === '/como-analizamos/' ? 'page' : undefined}
-      >
-        Método
-      </a>
+        <span class="brand-kicker">Interiorismo &amp; ergonomía · España</span>
+      </span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Principal">
+      {links.map((l) => (
+        <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.title}</a>
+      ))}
     </nav>
+    <details class="nav-mobile">
+      <summary aria-label="Abrir menú">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="burger-label">Menú</span>
+      </summary>
+      <nav class="nav-drawer" aria-label="Principal (móvil)">
+        {links.map((l) => (
+          <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.title}</a>
+        ))}
+      </nav>
+    </details>
   </div>
 </header>

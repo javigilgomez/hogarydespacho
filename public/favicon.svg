@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hogar y Despacho">
-  <rect width="64" height="64" fill="#F8F6F1"/>
-  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#22201D" stroke-width="1.5"/>
-  <path d="M18 42V22h6.2c5.4 0 8.6 3.1 8.6 8.1 0 5.1-3.3 8.3-8.8 8.3H18zm6.1-4.4c2.8 0 4.4-1.6 4.4-3.9s-1.6-3.8-4.3-3.8H22.4v7.7h1.7z" fill="#22201D"/>
-  <path d="M36.2 42V22H41v7.4h7.2V22H53v20h-4.8v-8.2H41V42h-4.8z" fill="#A65E3E"/>
+  <rect width="64" height="64" rx="14" fill="#1E3A32"/>
+  <path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"/>
+  <path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"/>
+  <path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"/>
+  <path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

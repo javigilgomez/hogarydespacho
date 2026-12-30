@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+  width?: number;
+  height?: number;
+}
+const { src, alt, caption, eager = false, width = 1152, height = 864 } = Astro.props;
+const webp = src.replace(/\.jpg$/, '.webp');
+---
+<figure class="editorial-photo">
+  <div class="editorial-photo-frame">
+    <picture>
+      <source srcset={webp} type="image/webp" />
+      <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    </picture>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

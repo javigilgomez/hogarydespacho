@@ -1,4 +1,5 @@
 ---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateNotice from '../../components/AffiliateNotice.astro';
@@ -17,7 +18,8 @@ const crumbs = [
   jsonLd={breadcrumbSchema(crumbs)}
 >
   <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Luz y monitores' }]} />
-  <div class="wrap page-intro">
+  <div class="wrap hub-hero">
+    <div class="page-intro">
     <p class="kicker">03 · Mirada</p>
     <h1>Iluminación y monitores</h1>
     <p class="lede">
@@ -26,6 +28,8 @@ const crumbs = [
       la barbilla o adelantas la cabeza, el problema no es la silla: es la
       peana.
     </p>
+  </div>
+    <EditorialPhoto src="/images/guia-luz.jpg" alt="Escritorio de madera al atardecer iluminado por una barra de luz sobre el monitor y luz indirecta cálida" caption="Barra de luz de monitor · Iluminación indirecta al atardecer" eager />
   </div>
   <div class="wrap prose">
     <h2>Luz sin reflejos</h2>

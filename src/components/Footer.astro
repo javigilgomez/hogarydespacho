@@ -1,11 +1,15 @@
 ---
 import { clusters, legalNav, site, tools } from '../config/site';
+import Logo from './Logo.astro';
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <h2>{site.name}</h2>
+      <div class="footer-brand">
+        <Logo tone="light" />
+        <span>{site.name}</span>
+      </div>
       <p class="muted">
         Escribimos para casas reales en España: habitaciones de 8–10 m²,
         radiadores bajo la ventana, sillas que prometen más de lo que regulan y

@@ -1,4 +1,5 @@
 ---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateNotice from '../../components/AffiliateNotice.astro';
@@ -18,7 +19,8 @@ const crumbs = [
   jsonLd={breadcrumbSchema(crumbs)}
 >
   <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Sillas ergonómicas' }]} />
-  <div class="wrap page-intro">
+  <div class="wrap hub-hero">
+    <div class="page-intro">
     <p class="kicker">01 · Asiento</p>
     <h1>Sillas ergonómicas</h1>
     <p class="lede">
@@ -27,6 +29,8 @@ const crumbs = [
       Las sillas «gaming» con cojín lumbar suelto suelen empujar la pelvis hacia
       delante y dejar la zona lumbar en el aire.
     </p>
+  </div>
+    <EditorialPhoto src="/images/guia-sillas.jpg" alt="Silla ergonómica de malla verde salvia junto a un escritorio de roble y una pared de cal con luz de ventana" caption="Silla ergonómica · Luz natural y malla transpirable" eager />
   </div>
   <div class="wrap">
     <PostureDiagram />

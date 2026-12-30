@@ -1,4 +1,5 @@
 ---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateNotice from '../../components/AffiliateNotice.astro';
@@ -17,7 +18,8 @@ const crumbs = [
   jsonLd={breadcrumbSchema(crumbs)}
 >
   <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Hogar adaptado' }]} />
-  <div class="wrap page-intro">
+  <div class="wrap hub-hero">
+    <div class="page-intro">
     <p class="kicker">05 · Casa</p>
     <h1>Hogar adaptado</h1>
     <p class="lede">
@@ -26,6 +28,8 @@ const crumbs = [
       ducharse y salir de la cama. Estas notas no sustituyen el criterio de un
       profesional sanitario o de un terapeuta ocupacional.
     </p>
+  </div>
+    <EditorialPhoto src="/images/hero-despacho.jpg" alt="Despacho en casa luminoso con mesa de roble, silla ergonómica, lámpara de cerámica y olivo de interior" caption="Casa cómoda y bien iluminada · Ergonomía doméstica" eager />
   </div>
   <div class="wrap prose">
     <h2>Qué priorizamos</h2>

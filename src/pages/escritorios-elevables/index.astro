@@ -1,4 +1,5 @@
 ---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateNotice from '../../components/AffiliateNotice.astro';
@@ -17,7 +18,8 @@ const crumbs = [
   jsonLd={breadcrumbSchema(crumbs)}
 >
   <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Escritorios elevables' }]} />
-  <div class="wrap page-intro">
+  <div class="wrap hub-hero">
+    <div class="page-intro">
     <p class="kicker">02 · Mesa</p>
     <h1>Escritorios elevables</h1>
     <p class="lede">
@@ -26,6 +28,8 @@ const crumbs = [
       el travesaño y un tablero de al menos <span class="measure">25 mm</span>
       deciden más que el mando con memoria.
     </p>
+  </div>
+    <EditorialPhoto src="/images/guia-escritorio.jpg" alt="Escritorio elevable de roble macizo con monitor ultrapanorámico en brazo articulado en un estudio luminoso" caption="Escritorio elevable de roble · Monitor en brazo articulado" eager />
   </div>
   <div class="wrap prose">
     <h2>Cuándo no hace falta cambiar de mesa</h2>
