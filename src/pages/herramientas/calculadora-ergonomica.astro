@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { amazonTag } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Herramientas', path: '/herramientas/' },
+  { name: 'Calculadora ergonómica', path: '/herramientas/calculadora-ergonomica/' },
+];
+---
+
+<BaseLayout
+  title="Calculadora ergonómica de silla, mesa y monitor"
+  description="Calcula altura de silla, escritorio sentado y de pie, y borde superior del monitor según tu estatura en cm."
+  canonicalPath="/herramientas/calculadora-ergonomica/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/herramientas/', label: 'Herramientas' },
+      { label: 'Calculadora ergonómica' },
+    ]}
+  />
+  <div class="wrap page-intro">
+    <p class="kicker">Herramienta</p>
+    <h1>Calculadora ergonómica</h1>
+    <p class="lede">
+      Introduce tu estatura. La herramienta estima, en centímetros, la altura
+      del asiento, de la mesa sentado y de pie, y del borde superior del
+      monitor. Son aproximaciones antropométricas, no una talla única.
+    </p>
+  </div>
+
+  <div class="wrap calc-layout" data-calculator data-amazon-tag={amazonTag}>
+    <form class="form" data-calc-form>
+      <label>
+        Estatura (cm)
+        <input
+          type="number"
+          name="stature"
+          min="140"
+          max="210"
+          step="1"
+          value="170"
+          required
+        />
+      </label>
+      <button class="btn" type="submit">Calcular alturas</button>
+      <p class="muted">
+        Fórmulas de partida: asiento ≈ 0,25 × talla; mesa sentado ≈ 0,43 ×
+        talla; mesa de pie ≈ 0,63 × talla; ojos sentado ≈ 0,75 × talla. Ajusta
+        luego con los pies apoyados y los hombros sueltos.
+      </p>
+    </form>
+
+    <div>
+      <ul class="metric-list" data-calc-results>
+        <li><span>Altura del asiento</span><strong data-out="seat">43 cm</strong></li>
+        <li><span>Mesa, sentado</span><strong data-out="deskSit">73 cm</strong></li>
+        <li><span>Mesa, de pie</span><strong data-out="deskStand">107 cm</strong></li>
+        <li><span>Borde superior del monitor, sentado</span><strong data-out="monitor">128 cm</strong></li>
+      </ul>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 460 380" role="img" aria-labelledby="calc-svg-title" data-calc-svg>
+          <title id="calc-svg-title">Croquis dinámico de alturas</title>
+          <rect width="460" height="380" fill="#FFFcf7"></rect>
+          <line x1="36" y1="340" x2="430" y2="340" stroke="#22201D" stroke-width="1.2"></line>
+          <text x="36" y="362" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="11">suelo</text>
+
+          <rect data-part="back" x="92" y="168" width="8" height="70" fill="#4A6B5D"></rect>
+          <rect data-part="seat" x="92" y="238" width="78" height="8" fill="#4A6B5D"></rect>
+          <line data-part="stem" x1="131" y1="246" x2="131" y2="318" stroke="#4A6B5D" stroke-width="2"></line>
+          <line data-part="base" x1="108" y1="332" x2="154" y2="332" stroke="#4A6B5D" stroke-width="2"></line>
+
+          <circle data-part="head" cx="128" cy="128" r="14" fill="#FFFcf7" stroke="#22201D" stroke-width="1.6"></circle>
+          <line data-part="torso" x1="128" y1="140" x2="128" y2="238" stroke="#22201D" stroke-width="1.6"></line>
+          <line data-part="thigh" x1="128" y1="238" x2="176" y2="238" stroke="#22201D" stroke-width="1.6"></line>
+          <line data-part="shin" x1="176" y1="238" x2="176" y2="328" stroke="#22201D" stroke-width="1.6"></line>
+          <line data-part="foot" x1="176" y1="328" x2="196" y2="340" stroke="#22201D" stroke-width="1.6"></line>
+          <line data-part="arm" x1="128" y1="168" x2="176" y2="196" stroke="#22201D" stroke-width="1.6"></line>
+          <line data-part="forearm" x1="176" y1="196" x2="230" y2="196" stroke="#22201D" stroke-width="1.6"></line>
+
+          <rect data-part="desk" x="220" y="196" width="170" height="10" fill="#A65E3E"></rect>
+          <rect data-part="legL" x="232" y="206" width="8" height="134" fill="#A65E3E"></rect>
+          <rect data-part="legR" x="370" y="206" width="8" height="134" fill="#A65E3E"></rect>
+          <rect data-part="monitor" x="286" y="108" width="64" height="42" fill="none" stroke="#22201D" stroke-width="1.5"></rect>
+          <line data-part="stand" x1="318" y1="150" x2="318" y2="196" stroke="#22201D"></line>
+
+          <text data-label="seat" x="40" y="244" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="12">43 cm</text>
+          <text data-label="desk" x="300" y="188" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">73 cm</text>
+          <text data-label="monitor" x="286" y="100" fill="#22201D" font-family="IBM Plex Mono, monospace" font-size="12">128 cm</text>
+        </svg>
+        <figcaption>El croquis escala las cotas a tu estatura. No es un plano a escala de tu habitación.</figcaption>
+      </figure>
+
+      <div class="cta-row">
+        <a
+          class="btn"
+          data-amazon-link
+          data-query="silla oficina ergonomica altura regulable"
+          href={`https://www.amazon.es/s?k=silla+oficina+ergonomica+altura+regulable&tag=${amazonTag}`}
+          rel="nofollow sponsored noopener noreferrer"
+          target="_blank"
+        >
+          Ver sillas regulables en Amazon.es
+        </a>
+        <a
+          class="btn secondary"
+          data-amazon-link
+          data-query="escritorio elevable electrico doble motor"
+          href={`https://www.amazon.es/s?k=escritorio+elevable+electrico+doble+motor&tag=${amazonTag}`}
+          rel="nofollow sponsored noopener noreferrer"
+          target="_blank"
+        >
+          Ver escritorios elevables
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="padding-bottom: 3rem;">
+    <h2>Cómo usar las cifras</h2>
+    <p>
+      Siéntate con los pies apoyados. Si los muslos quedan en pendiente hacia
+      abajo, baja el asiento; si las rodillas quedan muy altas, súbelo. La
+      mesa va a la altura del codo, no al revés: no subas la silla hasta
+      dejar los pies colgando para «llegar» a un tablero alto. En ese caso,
+      un reposapiés o una mesa más baja.
+    </p>
+    <p>
+      El monitor se regula después de la silla. El borde superior, a la
+      altura de los ojos. Si la peana no llega, un
+      <a href="/iluminacion-monitores/brazos-monitor-barras-luz-escritorio/">brazo</a>
+      resuelve más que un cojín.
+    </p>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-calculator]');
+  if (root instanceof HTMLElement) {
+    const form = root.querySelector('[data-calc-form]');
+    const tag = root.dataset.amazonTag || 'hogarydespacho-21';
+
+    const round = (value: number) => Math.round(value);
+
+    const setText = (selector: string, value: string) => {
+      const node = root.querySelector(selector);
+      if (node) node.textContent = value;
+    };
+
+    const setAttr = (selector: string, name: string, value: string) => {
+      const node = root.querySelector(selector);
+      if (node) node.setAttribute(name, value);
+    };
+
+    const render = (stature: number) => {
+      const seat = round(stature * 0.25);
+      const deskSit = round(stature * 0.43);
+      const deskStand = round(stature * 0.63);
+      const eyes = round(stature * 0.75);
+
+      setText('[data-out="seat"]', `${seat} cm`);
+      setText('[data-out="deskSit"]', `${deskSit} cm`);
+      setText('[data-out="deskStand"]', `${deskStand} cm`);
+      setText('[data-out="monitor"]', `${eyes} cm`);
+      setText('[data-label="seat"]', `${seat} cm`);
+      setText('[data-label="desk"]', `${deskSit} cm`);
+      setText('[data-label="monitor"]', `${eyes} cm`);
+
+      const floor = 340;
+      const scale = 1.55;
+      const seatY = floor - seat * scale;
+      const deskY = floor - deskSit * scale;
+      const eyeY = floor - eyes * scale;
+      const headY = eyeY;
+      const deskBottom = deskY + 10;
+
+      setAttr('[data-part="seat"]', 'y', String(seatY));
+      setAttr('[data-part="back"]', 'y', String(seatY - 70));
+      setAttr('[data-part="stem"]', 'y1', String(seatY + 8));
+      setAttr('[data-part="stem"]', 'y2', String(floor - 22));
+      setAttr('[data-part="desk"]', 'y', String(deskY));
+      setAttr('[data-part="legL"]', 'y', String(deskBottom));
+      setAttr('[data-part="legL"]', 'height', String(floor - deskBottom));
+      setAttr('[data-part="legR"]', 'y', String(deskBottom));
+      setAttr('[data-part="legR"]', 'height', String(floor - deskBottom));
+      setAttr('[data-part="head"]', 'cy', String(headY));
+      setAttr('[data-part="torso"]', 'y1', String(headY + 12));
+      setAttr('[data-part="torso"]', 'y2', String(seatY));
+      setAttr('[data-part="thigh"]', 'y1', String(seatY));
+      setAttr('[data-part="thigh"]', 'y2', String(seatY));
+      setAttr('[data-part="shin"]', 'y1', String(seatY));
+      setAttr('[data-part="shin"]', 'y2', String(floor - 12));
+      setAttr('[data-part="foot"]', 'y1', String(floor - 12));
+      setAttr('[data-part="foot"]', 'y2', String(floor));
+      setAttr('[data-part="arm"]', 'y1', String(headY + 40));
+      setAttr('[data-part="arm"]', 'y2', String(deskY));
+      setAttr('[data-part="forearm"]', 'y1', String(deskY));
+      setAttr('[data-part="forearm"]', 'y2', String(deskY));
+      setAttr('[data-part="monitor"]', 'y', String(eyeY - 10));
+      setAttr('[data-part="stand"]', 'y1', String(eyeY + 32));
+      setAttr('[data-part="stand"]', 'y2', String(deskY));
+      setAttr('[data-label="seat"]', 'y', String(seatY + 6));
+      setAttr('[data-label="desk"]', 'y', String(deskY - 8));
+      setAttr('[data-label="monitor"]', 'y', String(eyeY - 18));
+    };
+
+    const applyAmazon = () => {
+      root.querySelectorAll('[data-amazon-link]').forEach((link) => {
+        if (!(link instanceof HTMLAnchorElement)) return;
+        const query = link.dataset.query || '';
+        const url = new URL('https://www.amazon.es/s');
+        url.searchParams.set('k', query);
+        url.searchParams.set('tag', tag);
+        link.href = url.toString();
+        link.rel = 'nofollow sponsored noopener noreferrer';
+        link.target = '_blank';
+      });
+    };
+
+    applyAmazon();
+    render(170);
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement)) return;
+      const data = new FormData(form);
+      const stature = Number(data.get('stature'));
+      if (!Number.isFinite(stature) || stature < 140 || stature > 210) return;
+      render(stature);
+    });
+
+    form?.addEventListener('input', () => {
+      if (!(form instanceof HTMLFormElement)) return;
+      const stature = Number(new FormData(form).get('stature'));
+      if (!Number.isFinite(stature) || stature < 140 || stature > 210) return;
+      render(stature);
+    });
+  }
+</script>

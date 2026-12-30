@@ -1,0 +1,30 @@
+---
+interface Props {
+  buyOnce: string[];
+  fit: string[];
+  discard: string[];
+}
+
+const { buyOnce, fit, discard } = Astro.props;
+---
+
+<section class="block sage" id="compra-una-vez">
+  <h2>Compra una vez, compra bien</h2>
+  <ul>
+    {buyOnce.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<section class="block" id="para-que-fisico">
+  <h2>Para qué físico y espacio encaja</h2>
+  <ul>
+    {fit.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<section class="block ink" id="que-descartamos">
+  <h2>Qué descartamos y por qué</h2>
+  <ul>
+    {discard.map((item) => <li>{item}</li>)}
+  </ul>
+</section>

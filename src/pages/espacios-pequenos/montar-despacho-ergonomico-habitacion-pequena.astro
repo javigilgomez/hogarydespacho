@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import GuideBlocks from '../../components/GuideBlocks.astro';
+import Faq from '../../components/Faq.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import RoomDiagram from '../../components/diagrams/RoomDiagram.astro';
+import { smallSpacePicks } from '../../data/products';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/espacios-pequenos/montar-despacho-ergonomico-habitacion-pequena/';
+const title = 'Montar un despacho ergonómico en una habitación pequeña';
+const description =
+  'Guía para montar un despacho en 8–10 m²: fondo de mesa, circulación, cables, luz y muebles compactos en pisos españoles.';
+
+const faq = [
+  {
+    q: '¿Cabe un puesto decente en 8 m²?',
+    a: 'Sí, si la mesa no pretende ser un salón de reuniones. Un tablero de 120 × 60 cm, un brazo de monitor y una silla que gire sin chocar con la cama bastan para teletrabajar. Lo que no cabe es el mobiliario de catálogo pensado para un despacho de 15 m².',
+  },
+  {
+    q: '¿Mejor mesa contra la ventana?',
+    a: 'Mejor de lado a la ventana. De frente, la luz te deslumbra; de espaldas, el cristal se refleja en la pantalla. En muchos pisos el radiador está bajo la ventana: no pegues el tablero hasta taparlo.',
+  },
+  {
+    q: '¿Hace falta un elevable en poco espacio?',
+    a: 'No es lo primero. Primero cabida, silla y pantalla. Un elevable compacto puede entrar después, si deja holgura de cables y no bloquea el armario al subir.',
+  },
+  {
+    q: '¿Dónde pongo la torre y la regleta?',
+    a: 'Fuera del suelo de paso. Bandeja bajo el tablero o torre elevada. Una regleta en el suelo de un dormitorio es un tropiezo y un nido de polvo.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Espacios pequeños', path: '/espacios-pequenos/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-04-20',
+      dateModified: '2026-12-30',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/espacios-pequenos/', label: 'Espacios pequeños' },
+      { label: 'Despacho en 8–10 m²' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Guía pilar · Espacio</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>8–10 m² · cotas en cm</span>
+      </p>
+      <p class="lede">
+        En un piso español el despacho suele ser un dormitorio, un cuarto de
+        plancha o un rincón del salón. La ergonomía empieza por el plano: si
+        no puedes levantarte sin girar de lado, la silla más cara no arregla
+        la habitación.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Una habitación de <span class="measure">8–10 m²</span> suele medir
+        alrededor de <span class="measure">280–320 cm</span> de lado. Ahí
+        conviven cama, armario, radiador y, desde 2020, una jornada laboral.
+        El error habitual es comprar la mesa más ancha que «quepa» y descubrir
+        que ya no se abre el armario.
+      </p>
+      <p>
+        Dibuja el plano a escala, aunque sea en una hoja. Marca puertas,
+        radiador, enchufes y el giro de la silla. Luego elige muebles. El
+        catálogo va después del metro.
+      </p>
+    </div>
+
+    <RoomDiagram />
+
+    <div class="prose">
+      <h2>Tabla de cotas mínimas</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento</th>
+            <th>Cota orientativa</th>
+            <th>Si te quedas corto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fondo de mesa</td>
+            <td class="num">60 cm mínimo; 70 cm mejor</td>
+            <td>El monitor queda a menos de 50 cm y los antebrazos no apoyan.</td>
+          </tr>
+          <tr>
+            <td>Ancho de mesa</td>
+            <td class="num">100–140 cm</td>
+            <td>Por debajo de 100 cm, un monitor y un cuaderno ya se pelean. Por encima de 140 cm, en 8 m² suele sobrar mesa y faltar paso.</td>
+          </tr>
+          <tr>
+            <td>Paso libre</td>
+            <td class="num">≥ 70 cm</td>
+            <td>Circulas de lado, golpeas la silla y el dormitorio deja de ser habitable de noche.</td>
+          </tr>
+          <tr>
+            <td>Hueco de silla</td>
+            <td class="num">base + 20 cm de holgura</td>
+            <td>El respaldo choca con la cama y te sientas torcido.</td>
+          </tr>
+          <tr>
+            <td>Altura libre bajo mesa</td>
+            <td class="num">suficiente para muslos y brazos</td>
+            <td>Cajoneras fijas bajo el tablero roban el sitio de las piernas.</td>
+          </tr>
+          <tr>
+            <td>Enchufes</td>
+            <td>regleta fuera del suelo</td>
+            <td>Cables en el paso y un elevable que tira del cargador al subir.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Orden de montaje</h2>
+      <ol>
+        <li>Vacía el paso. Si hay que elegir entre mesilla y circulación, gana el paso.</li>
+        <li>Coloca la mesa de lado a la ventana, sin tapar el radiador.</li>
+        <li>Pon la silla y comprueba el giro. Si choca, reduce fondo de almacenaje, no el paso.</li>
+        <li>Sube el monitor con brazo. En 60 cm de fondo, la peana es un lujo de espacio.</li>
+        <li>Saca los cables del suelo. Bandeja, bridas y una sola regleta con interruptor.</li>
+        <li>Añade luz de plano: barra o lámpara lateral. La bombilla del techo no basta para leer.</li>
+      </ol>
+      <h2>Cables, el desorden que se tropieza</h2>
+      <p>
+        En un cuarto pequeño los cables cruzan el camino a la cama. Fija una
+        bandeja bajo el tablero, deja un bucle de holgura si la mesa es
+        elevable y no uses alargadores en cascada. El router, si puede, fuera
+        del suelo y con ventilación: no dentro de un cajón cerrado.
+      </p>
+      <h2>Cuando el despacho es el salón</h2>
+      <p>
+        Si trabajas en la mesa de comer, el problema es doble: altura fija y
+        silla sin regulación. Un carro con portátil, teclado y brazo no
+        siempre cabe; a veces la solución honesta es una mesa auxiliar de
+        <span class="measure">100 × 60 cm</span> que se pliega, más una silla
+        de verdad. Trabajar meses en el sofá no es un apaño: es una lesión
+        aplazada.
+      </p>
+    </div>
+
+    <GuideBlocks
+      buyOnce={[
+        'Mide la habitación y dibuja el paso de 70 cm antes de pedir la mesa. Devolver un tablero de 160 cm cuesta más que una cinta métrica.',
+        'Elige mesa de 60–70 cm de fondo y silla con base contenida. En poco espacio, el volumen importa tanto como la regulación.',
+        'Invierte en brazo de monitor y bandeja de cables: son las dos piezas que más metros útiles devuelven.',
+        'Prefiere almacenaje de poca profundidad y, si puede moverse, con freno. Un mueble fijo mal puesto se queda años.',
+      ]}
+      fit={[
+        'Dormitorio de 8–10 m² con cama de 135 o 150: mesa de 120 × 60 cm de lado a la ventana.',
+        'Cuarto estrecho y largo: mesa en el lado corto solo si queda paso; si no, mesa más corta y estantería alta.',
+        'Teletrabajo con un monitor: el brazo permite fondo de 60 cm. Con dos monitores, 70 cm o menos ambición.',
+        'Piso compartido: prioriza una silla que se pueda apartar y un puesto que no bloquee la puerta.',
+      ]}
+      discard={[
+        'Escritorios en L pensados para despachos grandes: en 9 m² convierten la habitación en un laberinto.',
+        'Sillas gaming de base ancha y respaldo enorme que no giran sin chocar con la cama.',
+        'Torres en el suelo y regletas sin interruptor en el paso.',
+        'Mesas de menos de 50 cm de fondo «porque caben». Caben, y te obligan a trabajar encogido.',
+      ]}
+    />
+
+    <div class="prose">
+      <h2>Piezas que suelen encajar</h2>
+    </div>
+    {smallSpacePicks.map((pick) => <ProductPick pick={pick} />)}
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

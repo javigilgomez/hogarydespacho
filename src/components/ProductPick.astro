@@ -1,0 +1,22 @@
+---
+import AmazonCta from './AmazonCta.astro';
+import type { ProductPick } from '../data/products';
+
+interface Props {
+  pick: ProductPick;
+}
+
+const { pick } = Astro.props;
+---
+
+<article class="pick" id={pick.id}>
+  <h3>{pick.name}</h3>
+  <p class="band">{pick.band.label}</p>
+  <p>{pick.why}</p>
+  <p><strong>Encaja si:</strong> {pick.fit}</p>
+  <p><strong>Pasa de largo si:</strong> {pick.skipIf}</p>
+  <p class="muted">{pick.band.note}</p>
+  <div class="cta-row">
+    <AmazonCta query={pick.query} />
+  </div>
+</article>

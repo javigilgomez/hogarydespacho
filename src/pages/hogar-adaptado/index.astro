@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Hogar adaptado', path: '/hogar-adaptado/' },
+];
+---
+
+<BaseLayout
+  title="Hogar adaptado: confort y accesibilidad doméstica"
+  description="Ayudas de ergonomía para baño y dormitorio de mayores: alzas, asientos de ducha, barras y asideros, con criterio de seguridad."
+  canonicalPath="/hogar-adaptado/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Hogar adaptado' }]} />
+  <div class="wrap page-intro">
+    <p class="kicker">05 · Casa</p>
+    <h1>Hogar adaptado</h1>
+    <p class="lede">
+      Adaptar la casa no es medicalizarla. Es quitar tropiezos, dar un punto de
+      apoyo firme y reducir los gestos que más cuestan: sentarse, levantarse,
+      ducharse y salir de la cama. Estas notas no sustituyen el criterio de un
+      profesional sanitario o de un terapeuta ocupacional.
+    </p>
+  </div>
+  <div class="wrap prose">
+    <h2>Qué priorizamos</h2>
+    <ul>
+      <li>Estabilidad: nada que baile, se oxide enseguida o se sujete solo con ventosas.</li>
+      <li>Medidas reales del baño y de la cama, en <span class="measure">cm</span>.</li>
+      <li>Suelos secos y contraste visual en escalones y bordes.</li>
+      <li>Instalación honesta: una barra mal anclada es un riesgo, no una ayuda.</li>
+    </ul>
+    <article class="guide-teaser">
+      <p class="kicker">Guía pilar</p>
+      <a href="/hogar-adaptado/mejores-ayudas-ergonomia-bano-dormitorio-mayores/">
+        <h3>Ayudas de ergonomía para baño y dormitorio de mayores</h3>
+      </a>
+    </article>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

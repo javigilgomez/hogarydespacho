@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import GuideBlocks from '../../components/GuideBlocks.astro';
+import Faq from '../../components/Faq.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import BathDiagram from '../../components/diagrams/BathDiagram.astro';
+import { homeAdaptPicks } from '../../data/products';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/hogar-adaptado/mejores-ayudas-ergonomia-bano-dormitorio-mayores/';
+const title = 'Ayudas de ergonomía para baño y dormitorio de mayores';
+const description =
+  'Guía práctica de alzas de inodoro, asientos de ducha, barras de apoyo y asideros de cama. Seguridad, medidas y qué no comprar.';
+
+const faq = [
+  {
+    q: '¿Estas ayudas sustituyen una valoración profesional?',
+    a: 'No. Son orientaciones de confort y seguridad doméstica. Si hay caídas, mareos, una enfermedad neurológica o dudas sobre transferencias, el criterio lo marca un profesional sanitario o un terapeuta ocupacional.',
+  },
+  {
+    q: '¿Sirven las barras de ventosa?',
+    a: 'Como apoyo ligero para equilibrarse, a veces. Como único punto para cargar el peso del cuerpo, no. Una barra de apoyo seria va anclada a un soporte firme, con la fijación adecuada al tipo de pared.',
+  },
+  {
+    q: '¿Cuánto hay que subir el inodoro?',
+    a: 'Lo justo para que sentarse y levantarse cueste menos, sin dejar los pies colgando. Mide la altura actual y prueba. Un alza excesiva empeora la estabilidad.',
+  },
+  {
+    q: '¿Una barandilla de cama es siempre buena idea?',
+    a: 'No. Puede ayudar a incorporarse y también crear riesgo de atrapamiento. Hay que valorar a la persona, el colchón y el hueco. Si hay duda, no improvises.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Hogar adaptado', path: '/hogar-adaptado/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-05-06',
+      dateModified: '2026-12-30',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/hogar-adaptado/', label: 'Hogar adaptado' },
+      { label: 'Baño y dormitorio' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Guía pilar · Casa</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>Seguridad doméstica</span>
+      </p>
+      <p class="lede">
+        Envejecer en casa pide menos heroísmo y más apoyos firmes. Esta guía
+        mira el baño y el dormitorio: los dos sitios donde un gesto cotidiano
+        —levantarse, ducharse, salir de la cama— concentra más riesgo y más
+        fatiga.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Adaptar no es llenar la casa de aparatos. Es quitar alfombras que se
+        arrugan, dejar un pasillo libre, poner luz de noche y ofrecer un
+        asidero donde el cuerpo lo pide. El mobiliario ayuda cuando es estable,
+        se limpia bien y encaja en las medidas reales del baño.
+      </p>
+      <p>
+        Hablamos de confort y accesibilidad doméstica. No diagnosticamos ni
+        pautamos rehabilitación. Si ha habido una caída reciente, el primer
+        paso no es un pedido en Amazon: es comentarlo con el equipo sanitario.
+      </p>
+    </div>
+
+    <BathDiagram />
+
+    <div class="prose">
+      <h2>Tabla de comprobación antes de comprar</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ayuda</th>
+            <th>Medida o dato clave</th>
+            <th>Riesgo si se elige mal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alzador de inodoro</td>
+            <td class="num">altura final y anclaje a la taza</td>
+            <td>Pies colgando, alza que se desplaza, limpieza imposible.</td>
+          </tr>
+          <tr>
+            <td>Asiento de ducha</td>
+            <td class="num">ancho del plato y altura del asiento</td>
+            <td>Patas que resbalan, asiento que no drena, transferencia imposible.</td>
+          </tr>
+          <tr>
+            <td>Barra de apoyo</td>
+            <td>tipo de pared y carga prevista</td>
+            <td>Anclaje en tabique hueco sin taco adecuado: la barra se viene al tirar.</td>
+          </tr>
+          <tr>
+            <td>Asidero de cama</td>
+            <td>grosor de colchón y hueco lateral</td>
+            <td>Holgura, atrapamiento o un apoyo que se sale al hacer fuerza.</td>
+          </tr>
+          <tr>
+            <td>Suelo</td>
+            <td>seco, sin cables ni alfombras sueltas</td>
+            <td>La mejor barra no evita un tropiezo en el camino.</td>
+          </tr>
+          <tr>
+            <td>Luz</td>
+            <td>interruptor accesible y luz nocturna</td>
+            <td>Levantarse a oscuras hacia el baño es un clásico de las caídas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Baño: el suelo manda</h2>
+      <p>
+        El plato de ducha y el suelo del baño son superficies de trabajo, no
+        un escaparate. Una alfombra de rizo empapada es peor que el suelo
+        desnudo. Si hace falta un apoyo textil, que sea antideslizante, que se
+        lave y que no tenga bordes que se levanten.
+      </p>
+      <p>
+        El taburete de ducha tiene sentido cuando estar de pie sobre mojado
+        cansa o inestabiliza. Tiene que caber, drenar y no obligar a una
+        torsión rara para sentarse. Si el plato es muy estrecho, a veces es
+        más honesto un asiento abatible bien instalado que un taburete que no
+        cabe.
+      </p>
+      <h2>Dormitorio: incorporarse sin impulso brusco</h2>
+      <p>
+        Pasar de tumbado a sentado carga brazos y espalda. Un asidero estable
+        puede reducir el tirón, siempre que no cree un hueco donde quede
+        atrapado un brazo o la cabeza. La altura de la cama también importa:
+        demasiado baja, cuesta levantarse; demasiado alta, los pies no apoyan
+        al sentarse en el borde.
+      </p>
+      <p>
+        Deja libre el lado por el que la persona se levanta. Una mesilla
+        estable, no un taburete ligero, puede servir de apoyo puntual, pero no
+        sustituye un asidero pensado para ello.
+      </p>
+      <h2>Lo que no se compra: hábitos</h2>
+      <ul>
+        <li>Zapatillas cerradas con suela, no calcetines por el pasillo.</li>
+        <li>Cables fuera del camino al baño.</li>
+        <li>Una luz que se enciende sin agacharse.</li>
+        <li>Revisar la vista y la medicación con quien corresponda: muchas caídas no empiezan en el mueble.</li>
+      </ul>
+    </div>
+
+    <GuideBlocks
+      buyOnce={[
+        'Mide inodoro, plato de ducha, altura de cama y tipo de pared antes de pedir nada. Una ayuda que no cabe se queda en la caja.',
+        'Elige acero o plástico técnico que se limpie, con carga declarada en kg. Lo decorativo no es un criterio de apoyo.',
+        'Las barras de apoyo se instalan en firme. Si no sabes qué hay detrás del azulejo, pide ayuda a un profesional.',
+        'Compra pensando en el recambio y en la limpieza: un alza que no se puede higienizar acaba retirada.',
+      ]}
+      fit={[
+        'Personas mayores que conservan marcha pero se fatigan al sentarse, levantarse o ducharse de pie.',
+        'Baños con plato de ducha donde cabe un asiento y hay pared firme para una barra.',
+        'Dormitorios donde el lado de salida de la cama puede quedar libre y con luz.',
+        'Cuidadores que necesitan reducir el esfuerzo de asistencia, siempre con criterio profesional si hay dependencia alta.',
+      ]}
+      discard={[
+        'Barras de ventosa como único apoyo para cargar peso.',
+        'Sillas de cocina o taburetes de madera dentro de la ducha.',
+        'Alzas blandas, inestables o tan altas que los pies no tocan el suelo.',
+        'Barandillas de cama improvisadas sin valorar atrapamiento.',
+        'Alfombras de baño que se arrugan o se desplazan.',
+      ]}
+    />
+
+    <div class="prose">
+      <h2>Ayudas que suelen tener sentido</h2>
+      <p>
+        Cada ficha lleva un rango orientativo y un enlace al precio actual.
+        La idoneidad depende de la persona y del baño, no del orden de esta
+        lista.
+      </p>
+    </div>
+    {homeAdaptPicks.map((pick) => <ProductPick pick={pick} />)}
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Luz y monitores', path: '/iluminacion-monitores/' },
+];
+---
+
+<BaseLayout
+  title="Brazos de monitor, barras de luz y acústica"
+  description="Brazos de monitor VESA, barras de luz sin reflejos y acústica básica para el escritorio en casa."
+  canonicalPath="/iluminacion-monitores/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Luz y monitores' }]} />
+  <div class="wrap page-intro">
+    <p class="kicker">03 · Mirada</p>
+    <h1>Iluminación y monitores</h1>
+    <p class="lede">
+      El borde superior de la pantalla debe quedar a la altura de los ojos, a
+      unos <span class="measure">50–70 cm</span>. Si para mirar el monitor bajas
+      la barbilla o adelantas la cabeza, el problema no es la silla: es la
+      peana.
+    </p>
+  </div>
+  <div class="wrap prose">
+    <h2>Luz sin reflejos</h2>
+    <p>
+      En un piso español la ventana suele estar a un lado o detrás. La luz de
+      frente lava el contraste; la de espalda convierte la pantalla en un
+      espejo. Una barra asimétrica ilumina el teclado y el papel, no el panel.
+    </p>
+    <h2>Un poco de acústica</h2>
+    <p>
+      En habitaciones con suelo duro y poca tela, la voz rebota y cansa. Una
+      cortina, una alfombra y no pegar el puesto a un rincón vacío suelen bastar
+      antes de llenar la pared de espuma.
+    </p>
+    <article class="guide-teaser">
+      <p class="kicker">Guía pilar</p>
+      <a href="/iluminacion-monitores/brazos-monitor-barras-luz-escritorio/">
+        <h3>Brazos de monitor y barras de luz para el escritorio</h3>
+      </a>
+    </article>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

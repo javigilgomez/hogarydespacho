@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { amazonTag, site } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Política de afiliados', path: '/politica-afiliados/' },
+];
+---
+
+<BaseLayout
+  title="Política de afiliados de Amazon España"
+  description="Transparencia sobre los enlaces de afiliado a Amazon.es en hogarydespacho.es: comisiones, precios y criterio editorial."
+  canonicalPath="/politica-afiliados/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Política de afiliados' }]} />
+  <article class="wrap article prose">
+    <h1>Política de afiliados</h1>
+    <p>
+      {site.name} participa en el Programa de Afiliados de Amazon EU. En calidad
+      de Afiliado de Amazon, obtenemos ingresos por las compras adscritas que
+      cumplen los requisitos aplicables.
+    </p>
+    <p>
+      Como Afiliado de Amazon, percibo ingresos por las compras adscritas que
+      cumplen los requisitos aplicables. El texto anterior es la fórmula de
+      divulgación habitual del programa; en esta web la aplicamos a
+      {site.domain}.
+    </p>
+    <h2>Cómo funcionan los enlaces</h2>
+    <ul>
+      <li>Los enlaces comerciales apuntan a <strong>amazon.es</strong>.</li>
+      <li>
+        Llevan el identificador de seguimiento
+        <span class="measure">{amazonTag}</span>, configurable con
+        <span class="measure">PUBLIC_AMAZON_TAG</span>.
+      </li>
+      <li>
+        Usan <span class="measure">rel="nofollow sponsored noopener noreferrer"</span>
+        y se abren en una pestaña nueva.
+      </li>
+      <li>El precio que pagas en Amazon no aumenta por usar nuestro enlace.</li>
+    </ul>
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No publicamos precios exactos: cambian varias veces al día.</li>
+      <li>No inventamos valoraciones, estrellas ni «más vendidos».</li>
+      <li>No cobramos a marcas por aparecer en una guía.</li>
+      <li>No ocultamos un descarte porque el producto deje más comisión.</li>
+    </ul>
+    <h2>Rangos orientativos</h2>
+    <p>
+      Cuando hablamos de dinero, usamos rangos etiquetados como orientativos.
+      El botón de cada ficha dice «Ver precio actual en Amazon.es» precisamente
+      porque el dato vivo está allí, no en una cifra congelada en el artículo.
+    </p>
+    <h2>Independencia</h2>
+    <p>
+      El criterio editorial —norma EN 1335, medidas, estabilidad, garantía y
+      repuestos en España— manda sobre la comisión. Si un producto no encaja,
+      lo decimos en «Qué descartamos y por qué».
+    </p>
+  </article>
+</BaseLayout>

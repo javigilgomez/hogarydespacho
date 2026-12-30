@@ -1,0 +1,40 @@
+---
+import { clusters, legalNav, site, tools } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{site.name}</h2>
+      <p class="muted">
+        Escribimos para casas reales en España: habitaciones de 8–10 m²,
+        radiadores bajo la ventana, sillas que prometen más de lo que regulan y
+        mesas que tambalean a 120 cm.
+      </p>
+    </div>
+    <div>
+      <h2>Cuadernos</h2>
+      <ul>
+        {clusters.map((cluster) => <li><a href={cluster.href}>{cluster.title}</a></li>)}
+        {tools.map((tool) => <li><a href={tool.href}>{tool.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Transparencia</h2>
+      <ul>
+        {legalNav.map((item) => <li><a href={item.href}>{item.title}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal-mini">
+    <p>
+      Participamos en el Programa de Afiliados de Amazon EU, un programa de
+      publicidad para afiliados diseñado para ofrecer a sitios web un modo de
+      obtener comisiones por publicidad, publicitando e incluyendo enlaces a
+      Amazon.es. Como Afiliado de Amazon, percibimos ingresos por las compras
+      adscritas que cumplen los requisitos aplicables. El precio que pagas no
+      cambia.
+    </p>
+    <p>© {new Date().getFullYear()} {site.domain}. Las medidas de las herramientas son orientativas, no un diagnóstico clínico.</p>
+  </div>
+</footer>

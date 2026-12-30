@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { tools } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Herramientas', path: '/herramientas/' },
+];
+---
+
+<BaseLayout
+  title="Herramientas de ergonomía"
+  description="Calculadora de alturas de silla, mesa y monitor, y selector de silla ergonómica según estatura, jornada y molestias."
+  canonicalPath="/herramientas/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Herramientas' }]} />
+  <div class="wrap page-intro">
+    <p class="kicker">Cálculo</p>
+    <h1>Herramientas</h1>
+    <p class="lede">
+      Dos utilidades ligeras, en el navegador, para pasar de la intuición a
+      centímetros. No guardan datos ni sustituyen una valoración presencial.
+    </p>
+  </div>
+  <div class="wrap tools-band">
+    {
+      tools.map((tool) => (
+        <a class="tool-link" href={tool.href}>
+          <h2>{tool.title}</h2>
+          <p class="muted">{tool.summary}</p>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

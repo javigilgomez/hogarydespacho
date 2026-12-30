@@ -1,0 +1,42 @@
+---
+import { clusters, site } from '../config/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="brand" href="/">
+        <span class="brand-kicker">Revista de interiorismo y ergonomía</span>
+        <span class="brand-name">{site.name}</span>
+        <p class="brand-line">{site.tagline}</p>
+      </a>
+      <p class="issue">España · {site.domain}<br />Medidas en cm · cargas en kg</p>
+    </div>
+    <nav class="nav" aria-label="Principal">
+      {
+        clusters.map((cluster) => (
+          <a
+            href={cluster.href}
+            aria-current={path.startsWith(cluster.href) ? 'page' : undefined}
+          >
+            {cluster.title}
+          </a>
+        ))
+      }
+      <a
+        href="/herramientas/"
+        aria-current={path.startsWith('/herramientas/') ? 'page' : undefined}
+      >
+        Herramientas
+      </a>
+      <a
+        href="/como-analizamos/"
+        aria-current={path === '/como-analizamos/' ? 'page' : undefined}
+      >
+        Método
+      </a>
+    </nav>
+  </div>
+</header>

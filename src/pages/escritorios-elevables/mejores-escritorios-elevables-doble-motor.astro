@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import GuideBlocks from '../../components/GuideBlocks.astro';
+import Faq from '../../components/Faq.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import DeskDiagram from '../../components/diagrams/DeskDiagram.astro';
+import { deskPicks } from '../../data/products';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/escritorios-elevables/mejores-escritorios-elevables-doble-motor/';
+const title = 'Mejores escritorios elevables de doble motor';
+const description =
+  'Guía de standing desks de doble motor: estabilidad, recorrido en cm, carga en kg y cuándo un elevable barato tambalea.';
+
+const faq = [
+  {
+    q: '¿Doble motor o motor único?',
+    a: 'El doble motor reparte el esfuerzo y suele subir con menos torsión, sobre todo con dos monitores. No garantiza estabilidad: un bastidor flojo con dos motores sigue temblando. Mira travesaño, sección de las columnas y peso máximo.',
+  },
+  {
+    q: '¿A qué altura debo poner la mesa de pie?',
+    a: 'A la altura del codo, con los hombros sueltos. Como aproximación, cerca de 0,63 × tu estatura. La calculadora de esta web te da una cifra de partida; luego ajustas un centímetro arriba o abajo.',
+  },
+  {
+    q: '¿Cuánto tiempo hay que estar de pie?',
+    a: 'No se trata de pasar la jornada de pie. Alternar: bloques sentado, unos minutos de pie, caminar. Una mesa elevable que nunca sube es un mueble caro. Empieza por 15–20 minutos cada hora si tu cuerpo lo tolera.',
+  },
+  {
+    q: '¿Puedo poner un elevable en una habitación pequeña?',
+    a: 'Sí, si el tablero no bloquea el paso. En 8–10 m² suele rendir más un 120 × 60 o 120 × 70 que un 160 cm que impide abrir el armario. El elevable también necesita holgura de cables al subir.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Escritorios elevables', path: '/escritorios-elevables/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-03-18',
+      dateModified: '2026-12-30',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/escritorios-elevables/', label: 'Escritorios elevables' },
+      { label: 'Guía de elevables' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Guía pilar · Mesas</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>Estabilidad · doble motor</span>
+      </p>
+      <p class="lede">
+        Un escritorio elevable barato puede parecer firme a 74 cm y convertirse
+        en una bandeja nerviosa a 120 cm. Esta guía mira el bastidor, el
+        tablero y el uso real: escribir, no posar para la foto de pie.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Levantarse no es una moda de oficina nórdica: es una forma de romper
+        la misma postura durante horas. Pero la mesa tiene que llegar a tu
+        codo sin bailar. Si al teclear el monitor vibra, el cuerpo se tensa
+        igual que en una mesa mala.
+      </p>
+      <p>
+        El doble motor ayuda cuando el tablero es ancho o la carga es alta.
+        Aun así, hemos visto kits de dos motores con columnas finas y un
+        travesaño de adorno. La prueba honesta es simple: sube la mesa a tu
+        altura de pie, apoya los antebrazos y escribe. Si el canto se mueve,
+        esa mesa no es para trabajar.
+      </p>
+      <h2>Tabla técnica</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Referencia útil</th>
+            <th>Nota de uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Altura mínima</td>
+            <td class="num">cerca de 62–70 cm</td>
+            <td>Debe poder bajar a tu codo sentado. Si el mínimo es 75 cm, quien mide 160 cm trabajará encogido.</td>
+          </tr>
+          <tr>
+            <td>Altura máxima</td>
+            <td class="num">cerca de 118–128 cm</td>
+            <td>Tiene que cubrir estaturas altas. Comprueba la cifra con tablero, no solo el bastidor desnudo.</td>
+          </tr>
+          <tr>
+            <td>Fondo del tablero</td>
+            <td class="num">60 cm mínimo; 70 cm mejor</td>
+            <td>Con peana de monitor, 60 cm se queda justo. Un brazo libera fondo.</td>
+          </tr>
+          <tr>
+            <td>Grosor del tablero</td>
+            <td class="num">≥ 25 mm</td>
+            <td>El aglomerado fino flexa y transmite vibración aunque el motor sea bueno.</td>
+          </tr>
+          <tr>
+            <td>Carga</td>
+            <td class="num">declarada en kg</td>
+            <td>Suma monitores, brazo, torre y antebrazos. El margen importa.</td>
+          </tr>
+          <tr>
+            <td>Velocidad y ruido</td>
+            <td>subida uniforme, sin tirones</td>
+            <td>En un piso, un motor brusco se oye en la habitación de al lado.</td>
+          </tr>
+          <tr>
+            <td>Anticolisión</td>
+            <td>deseable</td>
+            <td>Útil si hay cajonera, radiador o un niño cerca. No sustituye mirar antes de pulsar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Cuándo un elevable barato tambalea</h2>
+      <ul>
+        <li>Columnas de poca sección y sin travesaño rígido entre patas.</li>
+        <li>Tablero corto de fondo o demasiado fino, atornillado con pocos puntos.</li>
+        <li>Pies niveladores flojos sobre un suelo que no está perfectamente plano.</li>
+        <li>Dos monitores en peana, todo el peso adelantado hacia el canto.</li>
+        <li>Altura máxima usada a diario: el tambaleo crece con la extensión de las columnas.</li>
+      </ul>
+    </div>
+
+    <DeskDiagram />
+
+    <div class="prose">
+      <h2>Cuándo no hace falta cambiar de mesa</h2>
+      <p>
+        Si tu mesa fija ya está a la altura del codo sentado, el monitor está
+        bajo y el problema es el cuello, compra un brazo antes que un
+        standing desk. Si pasas el día en reuniones de pie improvisadas sobre
+        una cómoda, sí: necesitas un plano a la altura correcta. El orden de
+        gasto razonable en muchas casas es silla, pantalla, luz, y solo
+        entonces la mesa elevable.
+      </p>
+      <p>
+        Calcula tus alturas de sentado y de pie en la
+        <a href="/herramientas/calculadora-ergonomica/">calculadora ergonómica</a>.
+      </p>
+    </div>
+
+    <GuideBlocks
+      buyOnce={[
+        'Exige recorrido mínimo y máximo con tablero, carga en kg y, si es posible, una prueba de estabilidad a altura de pie.',
+        'Elige tablero de 25 mm o más y fondo de 60–70 cm. El mando con cuatro memorias no corrige un tablero que flexa.',
+        'Deja holgura de cables: bandeja bajo el tablero y regleta que suba con la mesa.',
+        'Comprueba garantía del motor y del mando. Un elevable sin recambio electrónico se convierte en una mesa fija torcida.',
+      ]}
+      fit={[
+        'Teletrabajo diario con posibilidad real de alternar posturas, no solo de desearlo.',
+        'Estatura fuera de la media: una mesa fija de 74 cm deja fuera a mucha gente baja o alta.',
+        'Habitación de 8–10 m²: tablero compacto y paso de 70 cm. El elevable no puede comerse la circulación.',
+        'Dos monitores: doble motor y bastidor serio, o un solo monitor bien puesto si el presupuesto no llega.',
+      ]}
+      discard={[
+        'Elevables de un motor con tablero fino que vibran al escribir a 115 cm.',
+        'Kits sin carga declarada ni altura mínima publicada.',
+        'Tableros de cristal o de menos de 60 cm de fondo para una jornada completa.',
+        'Mesas que obligan a dejar la torre en el suelo sin holgura: al subir, el cable tira del equipo.',
+      ]}
+    />
+
+    <div class="prose">
+      <h2>Tres caminos de compra</h2>
+    </div>
+    {deskPicks.map((pick) => <ProductPick pick={pick} />)}
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

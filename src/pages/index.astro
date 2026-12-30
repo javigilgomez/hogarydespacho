@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostureDiagram from '../components/diagrams/PostureDiagram.astro';
+import AffiliateNotice from '../components/AffiliateNotice.astro';
+import { clusters, site, tools } from '../config/site';
+import { websiteSchema } from '../lib/schema';
+
+const description =
+  'Guías de ergonomía, teletrabajo y mobiliario duradero para casas en España. Sillas EN 1335, escritorios elevables, luz de monitor y despachos de 8–10 m².';
+---
+
+<BaseLayout
+  title={`${site.name}: ergonomía real para casas en España`}
+  description={description}
+  canonicalPath="/"
+  jsonLd={websiteSchema()}
+>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Cuaderno 01 · Teletrabajo en casa</p>
+      <h1>La espalda no se negocia con una silla de oferta.</h1>
+      <p class="lede">
+        Hogar y Despacho es una revista práctica de interiorismo y ergonomía
+        para pisos españoles. Medimos en centímetros, hablamos de la norma
+        EN 1335 y decimos cuándo no hace falta comprar nada: a veces basta
+        subir el monitor.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/">Leer la guía de sillas</a>
+        <a class="btn secondary" href="/herramientas/calculadora-ergonomica/">Calcular alturas</a>
+      </div>
+    </div>
+    <PostureDiagram />
+  </div>
+
+  <div class="wrap manifesto">
+    <p class="kicker">Manifiesto</p>
+    <blockquote>
+      Comprar una vez, ajustar con paciencia y descartar lo que destroza la
+      postura aunque el marketing lo llame gaming, premium o ergonómico.
+    </blockquote>
+  </div>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Cinco cuadernos</h2>
+      <span>Índice</span>
+    </div>
+    <div class="cluster-index">
+      {
+        clusters.map((cluster) => (
+          <a class="cluster-row" href={cluster.href}>
+            <span class="kicker">{cluster.kicker}</span>
+            <div>
+              <h3>{cluster.title}</h3>
+              <p>{cluster.summary}</p>
+            </div>
+            <span class="go">Abrir</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Guías destacadas</h2>
+      <span>Lectura larga</span>
+    </div>
+    <div class="guide-grid">
+      {
+        clusters.map((cluster) => (
+          <article class="guide-teaser">
+            <p class="kicker">{cluster.title}</p>
+            <a href={cluster.guideHref}>
+              <h3>{cluster.guideTitle}</h3>
+            </a>
+            <p class="muted">{cluster.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Herramientas</h2>
+      <span>Cálculo en cm</span>
+    </div>
+    <div class="tools-band">
+      {
+        tools.map((tool) => (
+          <a class="tool-link" href={tool.href}>
+            <p class="kicker">Interactiva</p>
+            <h3>{tool.title}</h3>
+            <p class="muted">{tool.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="wrap">
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

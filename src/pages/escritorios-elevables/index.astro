@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Escritorios elevables', path: '/escritorios-elevables/' },
+];
+---
+
+<BaseLayout
+  title="Escritorios elevables: doble motor y estabilidad"
+  description="Mesas standing desk de doble motor: estabilidad a altura de pie, tablero y cuándo un elevable barato tambalea."
+  canonicalPath="/escritorios-elevables/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Escritorios elevables' }]} />
+  <div class="wrap page-intro">
+    <p class="kicker">02 · Mesa</p>
+    <h1>Escritorios elevables</h1>
+    <p class="lede">
+      Un standing desk solo sirve si a <span class="measure">115–125 cm</span> el
+      tablero no baila cuando escribes. El doble motor ayuda, pero el bastidor,
+      el travesaño y un tablero de al menos <span class="measure">25 mm</span>
+      deciden más que el mando con memoria.
+    </p>
+  </div>
+  <div class="wrap prose">
+    <h2>Cuándo no hace falta cambiar de mesa</h2>
+    <p>
+      Si tu mesa fija ya está a la altura del codo sentado y el problema es el
+      cuello, un brazo de monitor suele rendir más que un elevable. Levantarse
+      20 minutos cada hora importa; una mesa cara que nunca subes, no.
+    </p>
+    <h2>Qué miramos</h2>
+    <ul>
+      <li>Recorrido real: mínima para sentado bajo y máxima para estaturas altas.</li>
+      <li>Estabilidad a altura de pie, con monitor y antebrazos encima.</li>
+      <li>Capacidad de carga en <span class="measure">kg</span>.</li>
+      <li>Fondo de tablero: <span class="measure">60 cm</span> es el mínimo útil; <span class="measure">70 cm</span> respira mejor.</li>
+    </ul>
+    <article class="guide-teaser">
+      <p class="kicker">Guía pilar</p>
+      <a href="/escritorios-elevables/mejores-escritorios-elevables-doble-motor/">
+        <h3>Mejores escritorios elevables de doble motor</h3>
+      </a>
+    </article>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

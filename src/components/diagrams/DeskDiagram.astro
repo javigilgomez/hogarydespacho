@@ -1,0 +1,42 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = 'Standing desk a altura de pie: el codo marca el tablero. Si a 120 cm el canto vibra al escribir, el bastidor no sirve para una jornada.',
+} = Astro.props;
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 720 400" role="img" aria-labelledby="desk-title desk-desc">
+    <title id="desk-title">Escritorio elevable a altura de pie</title>
+    <desc id="desk-desc">Figura de pie ante una mesa elevable, con cotas de codo y tablero.</desc>
+    <rect width="720" height="400" fill="#FFFcf7"></rect>
+    <line x1="60" y1="350" x2="660" y2="350" stroke="#22201D" stroke-width="1.2"></line>
+
+    <circle cx="180" cy="78" r="16" fill="none" stroke="#22201D" stroke-width="1.6"></circle>
+    <line x1="180" y1="94" x2="180" y2="200" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="180" y1="200" x2="168" y2="350" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="180" y1="200" x2="198" y2="350" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="180" y1="130" x2="250" y2="168" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="250" y1="168" x2="310" y2="168" stroke="#22201D" stroke-width="1.6"></line>
+
+    <rect x="300" y="168" width="250" height="12" fill="#A65E3E"></rect>
+    <rect x="318" y="180" width="14" height="170" fill="#A65E3E"></rect>
+    <rect x="518" y="180" width="14" height="170" fill="#A65E3E"></rect>
+    <rect x="332" y="250" width="186" height="8" fill="#A65E3E"></rect>
+    <rect x="390" y="108" width="70" height="48" fill="none" stroke="#22201D" stroke-width="1.5"></rect>
+    <line x1="425" y1="156" x2="425" y2="168" stroke="#22201D"></line>
+
+    <line x1="292" y1="168" x2="292" y2="350" stroke="#4A6B5D"></line>
+    <text x="196" y="248" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="12">codo</text>
+    <text x="196" y="264" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="12">0,63 × talla</text>
+
+    <text x="360" y="96" fill="#22201D" font-family="IBM Plex Mono, monospace" font-size="12">monitor a la altura de los ojos</text>
+    <text x="360" y="292" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">travesaño rígido</text>
+    <text x="560" y="250" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">tablero ≥ 25 mm</text>
+    <text x="60" y="378" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">prueba: escribir a altura máxima sin que vibre el canto</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

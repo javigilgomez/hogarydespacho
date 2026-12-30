@@ -1,0 +1,65 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = 'Esquema orientativo de postura sentada: cadera, rodilla y codo cerca de 90–110°, borde superior del monitor a la altura de los ojos.',
+} = Astro.props;
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 720 420" role="img" aria-labelledby="postura-title postura-desc">
+    <title id="postura-title">Esquema de postura ergonómica sentada</title>
+    <desc id="postura-desc">
+      Figura sentada con cotas en centímetros y ángulos de cadera, rodilla y codo.
+    </desc>
+    <rect width="720" height="420" fill="#FFFcf7"></rect>
+    <line x1="70" y1="360" x2="650" y2="360" stroke="#22201D" stroke-width="1.2"></line>
+    <text x="70" y="382" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">suelo</text>
+
+    <!-- desk -->
+    <rect x="390" y="198" width="210" height="10" fill="#A65E3E"></rect>
+    <rect x="404" y="208" width="8" height="152" fill="#A65E3E"></rect>
+    <rect x="578" y="208" width="8" height="152" fill="#A65E3E"></rect>
+    <text x="470" y="190" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">mesa 72–76 cm</text>
+
+    <!-- monitor -->
+    <rect x="500" y="78" width="78" height="52" fill="none" stroke="#22201D" stroke-width="1.5"></rect>
+    <line x1="539" y1="130" x2="539" y2="198" stroke="#22201D" stroke-width="1.2"></line>
+    <line x1="500" y1="78" x2="430" y2="78" stroke="#4A6B5D" stroke-dasharray="3 3"></line>
+    <text x="430" y="70" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="12">borde superior ≈ ojos</text>
+
+    <!-- chair -->
+    <rect x="168" y="248" width="92" height="10" fill="#4A6B5D"></rect>
+    <rect x="168" y="168" width="10" height="90" fill="#4A6B5D"></rect>
+    <line x1="214" y1="258" x2="214" y2="330" stroke="#4A6B5D" stroke-width="2"></line>
+    <line x1="186" y1="348" x2="242" y2="348" stroke="#4A6B5D" stroke-width="2"></line>
+    <line x1="214" y1="330" x2="186" y2="348" stroke="#4A6B5D" stroke-width="2"></line>
+    <line x1="214" y1="330" x2="242" y2="348" stroke="#4A6B5D" stroke-width="2"></line>
+
+    <!-- person -->
+    <circle cx="214" cy="118" r="16" fill="none" stroke="#22201D" stroke-width="1.6"></circle>
+    <line x1="214" y1="134" x2="214" y2="210" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="214" y1="210" x2="250" y2="248" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="250" y1="248" x2="292" y2="248" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="292" y1="248" x2="292" y2="330" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="292" y1="330" x2="318" y2="348" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="214" y1="168" x2="268" y2="198" stroke="#22201D" stroke-width="1.6"></line>
+    <line x1="268" y1="198" x2="318" y2="198" stroke="#22201D" stroke-width="1.6"></line>
+
+    <!-- angles -->
+    <text x="228" y="236" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">100°</text>
+    <text x="300" y="236" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">90°</text>
+    <text x="276" y="188" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">90–110°</text>
+
+    <!-- height marks -->
+    <line x1="120" y1="248" x2="120" y2="360" stroke="#5C574F"></line>
+    <text x="78" y="310" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">asiento</text>
+    <text x="78" y="326" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">≈ 0,25 × talla</text>
+
+    <line x1="640" y1="198" x2="640" y2="360" stroke="#5C574F"></line>
+    <text x="648" y="280" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12" transform="rotate(90 648 280)">codo</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

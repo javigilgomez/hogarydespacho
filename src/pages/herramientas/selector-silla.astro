@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import { amazonTag } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Herramientas', path: '/herramientas/' },
+  { name: 'Selector de silla', path: '/herramientas/selector-silla/' },
+];
+---
+
+<BaseLayout
+  title="Selector de silla ergonómica"
+  description="Selector de silla según estatura, horas diarias, presupuesto y molestia lumbar o cervical."
+  canonicalPath="/herramientas/selector-silla/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/herramientas/', label: 'Herramientas' },
+      { label: 'Selector de silla' },
+    ]}
+  />
+  <div class="wrap page-intro">
+    <p class="kicker">Herramienta</p>
+    <h1>Selector de silla ergonómica</h1>
+    <p class="lede">
+      Cruza estatura, jornada, presupuesto y tipo de molestia. El resultado
+      no es un modelo con estrellas: es un perfil de silla y lo que debes
+      exigir en la ficha.
+    </p>
+  </div>
+
+  <div class="wrap calc-layout" data-selector data-amazon-tag={amazonTag}>
+    <form class="form" data-selector-form>
+      <label>
+        Estatura (cm)
+        <input type="number" name="stature" min="140" max="210" value="170" required />
+      </label>
+      <label>
+        Horas diarias frente al ordenador
+        <select name="hours">
+          <option value="short">Menos de 4</option>
+          <option value="mid" selected>Entre 4 y 7</option>
+          <option value="long">Más de 7</option>
+        </select>
+      </label>
+      <label>
+        Presupuesto orientativo
+        <select name="budget">
+          <option value="low">Menos de 150 €</option>
+          <option value="mid" selected>150–300 €</option>
+          <option value="high">300–500 €</option>
+          <option value="pro">Más de 500 €</option>
+        </select>
+      </label>
+      <label>
+        Molestia principal
+        <select name="pain">
+          <option value="none">Ninguna clara</option>
+          <option value="lumbar" selected>Lumbar</option>
+          <option value="cervical">Cervical</option>
+          <option value="both">Lumbar y cervical</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Ver perfil de silla</button>
+    </form>
+
+    <div>
+      <p class="kicker" data-out="kicker">Perfil</p>
+      <h2 data-out="title">Malla con lumbar regulable</h2>
+      <p data-out="summary">
+        Jornada media, estatura media: pide recorrido de asiento, lumbar en
+        altura y brazos que bajen.
+      </p>
+      <ul data-out="checks"></ul>
+      <p class="muted" data-out="note"></p>
+      <div class="cta-row">
+        <a
+          class="btn"
+          data-amazon-link
+          href={`https://www.amazon.es/s?k=silla+oficina+ergonomica+malla+lumbar&tag=${amazonTag}`}
+          rel="nofollow sponsored noopener noreferrer"
+          target="_blank"
+        >
+          Ver precio actual en Amazon.es
+        </a>
+        <a class="btn secondary" href="/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/">
+          Leer la guía de sillas
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom: 3rem;">
+    <AffiliateNotice />
+  </div>
+</BaseLayout>
+
+<script>
+  type Hours = 'short' | 'mid' | 'long';
+  type Budget = 'low' | 'mid' | 'high' | 'pro';
+  type Pain = 'none' | 'lumbar' | 'cervical' | 'both';
+
+  const root = document.querySelector('[data-selector]');
+  if (root instanceof HTMLElement) {
+    const form = root.querySelector('[data-selector-form]');
+    const tag = root.dataset.amazonTag || 'hogarydespacho-21';
+
+    const setText = (key: string, value: string) => {
+      const node = root.querySelector(`[data-out="${key}"]`);
+      if (node) node.textContent = value;
+    };
+
+    const recommend = (stature: number, hours: Hours, budget: Budget, pain: Pain) => {
+      const checks: string[] = [];
+      let title = 'Silla de oficina con lumbar regulable';
+      let summary =
+        'Pide ficha con centímetros de recorrido, no solo la palabra ergonómica.';
+      let query = 'silla oficina ergonomica lumbar regulable';
+      let note =
+        'El presupuesto orientativo no es un precio de Amazon. Confirma el importe actual en la ficha.';
+
+      if (stature < 165) {
+        title = 'Silla compacta con asiento poco profundo';
+        summary =
+          'Por debajo de 165 cm el riesgo es un asiento alto y largo. Prioriza pistón que baje y profundidad regulable.';
+        query = 'silla oficina ergonomica asiento regulable profundidad compacta';
+        checks.push('Altura mínima de asiento cercana a 40 cm o menos.');
+        checks.push('Profundidad regulable: 2–4 cm entre borde y corva.');
+        checks.push('Base contenida si el cuarto mide 8–10 m².');
+      } else if (stature > 185) {
+        title = 'Silla de mayor recorrido y carga declarada';
+        summary =
+          'Por encima de 185 cm hace falta asiento que suba, respaldo útil y carga en kg publicada.';
+        query = 'silla oficina ergonomica carga 150 kg asiento alto';
+        checks.push('Altura máxima de asiento por encima de 50 cm.');
+        checks.push('Carga máxima declarada, con margen.');
+        checks.push('Respaldo alto; reposacabezas solo si se regula.');
+      } else {
+        checks.push('Recorrido de asiento que cubra tu altura poplítea.');
+        checks.push('Lumbar regulable en altura.');
+        checks.push('Brazos que bajen para acercarte a la mesa.');
+      }
+
+      if (hours === 'long') {
+        checks.push('Malla o asiento que no se hunda en una jornada de más de 7 horas.');
+        checks.push('Basculante o sincro con tensión regulable.');
+        if (stature >= 165 && stature <= 185) {
+          title = 'Malla de jornada larga con lumbar y brazos 3D/4D';
+          query = 'silla oficina ergonomica malla lumbar regulable brazos 4d';
+        }
+      }
+
+      if (pain === 'lumbar' || pain === 'both') {
+        checks.push('Soporte lumbar que coincida con tu curva, no un cojín atado con gomas.');
+        if (pain === 'lumbar') {
+          query = `${query} lumbar`;
+        }
+      }
+
+      if (pain === 'cervical' || pain === 'both') {
+        checks.push('Primero sube el monitor a la altura de los ojos; luego valora respaldo alto.');
+        checks.push('Reposacabezas regulable en altura y profundidad, o ninguno.');
+        query = 'silla oficina ergonomica reposacabezas regulable';
+        summary +=
+          ' La molestia cervical suele venir de una pantalla baja: revisa el brazo de monitor antes de pagar un reposacabezas fijo.';
+      }
+
+      if (budget === 'low') {
+        note =
+          'Por debajo de 150 € es difícil encontrar todos los recorridos. No compenses con una silla gaming: busca al menos altura y lumbar útiles, y descarta lo que no publique medidas.';
+        if (hours === 'long') {
+          note +=
+            ' Si pasas más de 7 horas, este presupuesto se queda corto para una jornada larga; alarga la compra antes que la espalda.';
+        }
+      } else if (budget === 'pro') {
+        note =
+          'Por encima de 500 € ya puedes exigir recambios, garantía larga y un ajuste fino. Sigue midiendo: una silla cara mal regulada sigue siendo una mala silla.';
+      }
+
+      checks.push('Norma EN 1335 o, como mínimo, dimensiones y carga publicadas.');
+      checks.push('Garantía y posibilidad de ruedas o pistón de recambio en España.');
+
+      return { title, summary, query, note, checks };
+    };
+
+    const render = () => {
+      if (!(form instanceof HTMLFormElement)) return;
+      const data = new FormData(form);
+      const stature = Number(data.get('stature'));
+      const hours = String(data.get('hours')) as Hours;
+      const budget = String(data.get('budget')) as Budget;
+      const pain = String(data.get('pain')) as Pain;
+      if (!Number.isFinite(stature)) return;
+
+      const result = recommend(stature, hours, budget, pain);
+      setText('kicker', `${stature} cm · perfil`);
+      setText('title', result.title);
+      setText('summary', result.summary);
+      setText('note', result.note);
+
+      const list = root.querySelector('[data-out="checks"]');
+      if (list) {
+        list.replaceChildren(
+          ...result.checks.map((item) => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            return li;
+          }),
+        );
+      }
+
+      const link = root.querySelector('[data-amazon-link]');
+      if (link instanceof HTMLAnchorElement) {
+        const url = new URL('https://www.amazon.es/s');
+        url.searchParams.set('k', result.query);
+        url.searchParams.set('tag', tag);
+        link.href = url.toString();
+        link.rel = 'nofollow sponsored noopener noreferrer';
+        link.target = '_blank';
+      }
+    };
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      render();
+    });
+    form?.addEventListener('change', render);
+    render();
+  }
+</script>

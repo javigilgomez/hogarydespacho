@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Privacidad', path: '/privacidad/' },
+];
+---
+
+<BaseLayout
+  title="Política de privacidad"
+  description="Política de privacidad de hogarydespacho.es: sitio estático sin cuentas de usuario ni cookies de analítica propias."
+  canonicalPath="/privacidad/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Privacidad' }]} />
+  <article class="wrap article prose">
+    <h1>Privacidad</h1>
+    <p>
+      Esta política describe cómo trata los datos personales el sitio
+      {site.domain}, de acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la
+      Ley Orgánica 3/2018 (LOPDGDD).
+    </p>
+    <h2>Responsable</h2>
+    <p>
+      El responsable es el titular editorial de {site.name}. Contacto:
+      <a href={`mailto:${site.email}`}>{site.email}</a>. Completa aquí los
+      datos identificativos antes de publicar el sitio en producción.
+    </p>
+    <h2>Qué datos tratamos</h2>
+    <p>
+      Este sitio es estático. No hay registro de usuarios, comentarios ni
+      formularios que envíen datos a un servidor propio. Las herramientas de
+      cálculo funcionan en el navegador: la estatura y las respuestas del
+      selector no se envían a {site.domain}.
+    </p>
+    <p>
+      Si escribes al correo de contacto, trataremos la dirección y el contenido
+      del mensaje solo para responderte, con base en tu consentimiento o en el
+      interés legítimo de atender la consulta.
+    </p>
+    <h2>Alojamiento y registros técnicos</h2>
+    <p>
+      El sitio está pensado para servirse en GitHub Pages. GitHub puede tratar
+      datos técnicos de conexión, como la dirección IP, según su propia
+      política de privacidad. Cloudflare, si se usa, actúa como DNS en modo
+      DNS-only en la configuración recomendada de este proyecto.
+    </p>
+    <h2>Amazon y cookies de terceros</h2>
+    <p>
+      Al pulsar un enlace de afiliado sales de este sitio y entras en Amazon.es.
+      Amazon puede usar cookies y tratar datos según su política. Nosotros no
+      instalamos cookies de publicidad ni de analítica propias.
+    </p>
+    <h2>Conservación y derechos</h2>
+    <p>
+      Los correos se conservan el tiempo necesario para atender la consulta.
+      Puedes solicitar acceso, rectificación, supresión, oposición, limitación
+      y portabilidad escribiendo a {site.email}. También puedes reclamar ante
+      la Agencia Española de Protección de Datos (aepd.es).
+    </p>
+    <h2>Menores</h2>
+    <p>El sitio no está dirigido a menores de 14 años.</p>
+  </article>
+</BaseLayout>

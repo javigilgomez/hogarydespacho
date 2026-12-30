@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import GuideBlocks from '../../components/GuideBlocks.astro';
+import Faq from '../../components/Faq.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import PostureDiagram from '../../components/diagrams/PostureDiagram.astro';
+import { monitorPicks } from '../../data/products';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/iluminacion-monitores/brazos-monitor-barras-luz-escritorio/';
+const title = 'Brazos de monitor y barras de luz para el escritorio';
+const description =
+  'Cómo elegir brazo de monitor VESA y barra de luz sin reflejos. Altura de pantalla, peso en kg y acústica básica del puesto.';
+
+const faq = [
+  {
+    q: '¿A qué altura va el monitor?',
+    a: 'El borde superior, a la altura de los ojos o un poco por debajo. La mirada cae ligeramente hacia el centro de la pantalla. Si usas portátil, el teclado externo y un soporte o brazo evitan la cabeza gacha.',
+  },
+  {
+    q: '¿Pinza o ojal?',
+    a: 'La pinza sirve si el canto del tablero es accesible y tiene el grosor que admite el brazo. El ojal es más limpio si puedes perforar. En mesas pegadas a la pared, comprueba que la pinza cabe.',
+  },
+  {
+    q: '¿La barra de luz sustituye a la lámpara de techo?',
+    a: 'No. Evita el contraste brutal entre pantalla brillante y habitación a oscuras. La barra ilumina el plano cercano; la luz general sigue haciendo falta.',
+  },
+  {
+    q: '¿Un brazo vale para cualquier monitor?',
+    a: 'No. Tiene que coincidir el VESA —casi siempre 75 o 100— y el peso en kg. Un ultrapanorámico pesado pide un brazo de rango alto, no el más barato de la búsqueda.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Luz y monitores', path: '/iluminacion-monitores/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-04-02',
+      dateModified: '2026-12-30',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/iluminacion-monitores/', label: 'Luz y monitores' },
+      { label: 'Brazos y barras' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Guía pilar · Mirada</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>VESA · 50–70 cm</span>
+      </p>
+      <p class="lede">
+        Muchas cervicales de teletrabajo no piden otra silla: piden subir la
+        pantalla y quitar el reflejo. Un brazo y una luz bien orientada cuestan
+        menos que un standing desk y cambian más la postura de lo que parece.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        La peana del monitor fija la altura que decidió el fabricante, no la
+        tuya. En una mesa de 74 cm, una pantalla de 24 pulgadas con peana baja
+        obliga a mirar hacia abajo o a adelantar la cabeza. El brazo corrige
+        altura, distancia e inclinación, y deja el tablero libre.
+      </p>
+      <p>
+        La distancia cómoda suele estar entre <span class="measure">50 y 70 cm</span>.
+        Más cerca, fuerzas el enfoque; más lejos, entrecierras los ojos o
+        acercas el tronco. Si usas dos monitores, el principal va de frente y
+        el segundo, en ángulo, a la misma altura.
+      </p>
+    </div>
+
+    <PostureDiagram caption="El borde superior del monitor debe alinearse con los ojos. Si la peana no llega, el brazo es el ajuste, no un cojín más alto." />
+
+    <div class="prose">
+      <h2>Tabla técnica del brazo</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Qué comprobar</th>
+            <th>Fallo típico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VESA</td>
+            <td class="num">75 × 75 o 100 × 100 mm</td>
+            <td>Monitores sin taladros VESA: hace falta adaptador, y no todos lo admiten.</td>
+          </tr>
+          <tr>
+            <td>Peso</td>
+            <td class="num">rango en kg, con margen</td>
+            <td>Un brazo al límite se descuelga; uno sobrado no sujeta una pantalla ligera.</td>
+          </tr>
+          <tr>
+            <td>Grosor de mesa</td>
+            <td class="num">canto en mm</td>
+            <td>Pinzas que no abren lo bastante o que marcan tableros blandos.</td>
+          </tr>
+          <tr>
+            <td>Recorrido</td>
+            <td>altura, giro e inclinación</td>
+            <td>Brazos que solo giran y no suben lo suficiente para una persona alta.</td>
+          </tr>
+          <tr>
+            <td>Cables</td>
+            <td>canal interno o clips</td>
+            <td>Cables tirantes que impiden mover la pantalla.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Luz: el reflejo es un error de geometría</h2>
+      <p>
+        En invierno, con la persiana a medias, la pantalla recoge la ventana
+        como un espejo. La solución no es subir el brillo hasta quemarte los
+        ojos: es colocar el monitor de lado a la luz, no de frente ni de
+        espaldas. Una barra asimétrica se monta sobre el monitor y lanza la
+        luz hacia el teclado, con poco deslumbramiento en el panel.
+      </p>
+      <p>
+        Evita el flexo detrás de la pantalla apuntando a tus ojos, y el techo
+        como única fuente si genera un pozo de sombra sobre el papel. Para
+        leer o anotar, hace falta luz en el plano de trabajo, no solo en la
+        cara.
+      </p>
+      <h2>Acústica, sin convertirlo en un estudio</h2>
+      <p>
+        Un dormitorio con suelo laminado, poca cortina y paredes lisas devuelve
+        la voz. En videollamada eso cansa. Antes de pegar espuma por todas
+        partes: cortina más gruesa, alfombra bajo la silla si el suelo lo
+        pide, y no hablar contra un rincón vacío. Si compartes piso, un
+        escritorio que no esté pegado al tabique del vecino también es
+        ergonomía.
+      </p>
+    </div>
+
+    <GuideBlocks
+      buyOnce={[
+        'Anota peso del monitor, VESA y grosor del tablero antes de pedir el brazo. Esas tres cifras evitan devoluciones.',
+        'Elige un brazo con margen de kg y recorrido vertical real. El más barato suele quedarse corto en altura o en sujeción.',
+        'La barra de luz debe declarar temperatura de color regulable y un diseño que no refleje en el panel. Prueba el reflejo de noche.',
+        'Guarda tornillos VESA y la llave de la pinza. Un brazo sin recambio de mordaza acaba en un cajón.',
+      ]}
+      fit={[
+        'Cualquier persona que mire una pantalla más de unas horas: el brazo es el ajuste más rentable del puesto.',
+        'Portátil como equipo principal: soporte o brazo más teclado y ratón. El portátil solo, sobre la mesa, encorva.',
+        'Habitación pequeña: el brazo recupera fondo de mesa que la peana se come.',
+        'Trabajo con papel: barra o lámpara lateral que ilumine el cuaderno sin lavar la pantalla.',
+      ]}
+      discard={[
+        'Peanas apiladas con libros: inestables y siempre a la altura equivocada.',
+        'Brazos sin rango de peso publicado o con VESA dudoso.',
+        'Barras que se apoyan delante del monitor y dibujan una raya de reflejo.',
+        'Aros de luz de maquillaje como luz de trabajo: deslumbran y no iluminan el teclado.',
+      ]}
+    />
+
+    <div class="prose">
+      <h2>Qué buscar en Amazon.es</h2>
+    </div>
+    {monitorPicks.map((pick) => <ProductPick pick={pick} />)}
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

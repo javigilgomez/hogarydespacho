@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import PostureDiagram from '../../components/diagrams/PostureDiagram.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Sillas ergonómicas', path: '/sillas-ergonomicas/' },
+];
+---
+
+<BaseLayout
+  title="Sillas ergonómicas de oficina EN 1335"
+  description="Sillas de oficina con norma EN 1335, soporte lumbar y malla. Criterios para teletrabajar en España sin destrozarte la espalda."
+  canonicalPath="/sillas-ergonomicas/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Sillas ergonómicas' }]} />
+  <div class="wrap page-intro">
+    <p class="kicker">01 · Asiento</p>
+    <h1>Sillas ergonómicas</h1>
+    <p class="lede">
+      Una silla de teletrabajo se juzga por el recorrido del asiento, el lumbar
+      que de verdad se mueve y la norma EN 1335, no por el color del ribete.
+      Las sillas «gaming» con cojín lumbar suelto suelen empujar la pelvis hacia
+      delante y dejar la zona lumbar en el aire.
+    </p>
+  </div>
+  <div class="wrap">
+    <PostureDiagram />
+    <div class="prose">
+      <h2>Qué miramos</h2>
+      <ul>
+        <li>Altura del asiento y recorrido del pistón, en <span class="measure">cm</span>.</li>
+        <li>Profundidad del asiento: deben quedar <span class="measure">2–4 cm</span> entre el borde y la corva.</li>
+        <li>Soporte lumbar regulable en altura, no un cojín atado con gomas.</li>
+        <li>Reposabrazos que permitan acercarse a la mesa sin chocar.</li>
+        <li>Carga máxima declarada en <span class="measure">kg</span> y garantía en España.</li>
+      </ul>
+      <p>
+        La guía pilar cruza estaturas, jornadas y molestias. Si aún no sabes a
+        qué altura sentarte, empieza por la
+        <a href="/herramientas/calculadora-ergonomica/">calculadora</a>
+        o el
+        <a href="/herramientas/selector-silla/">selector de silla</a>.
+      </p>
+    </div>
+    <article class="guide-teaser">
+      <p class="kicker">Guía pilar</p>
+      <a href="/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/">
+        <h3>Mejores sillas ergonómicas para teletrabajar en España</h3>
+      </a>
+    </article>
+    <AffiliateNotice />
+  </div>
+</BaseLayout>

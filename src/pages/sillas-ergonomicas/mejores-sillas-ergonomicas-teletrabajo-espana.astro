@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import GuideBlocks from '../../components/GuideBlocks.astro';
+import Faq from '../../components/Faq.astro';
+import ProductPick from '../../components/ProductPick.astro';
+import PostureDiagram from '../../components/diagrams/PostureDiagram.astro';
+import { chairPicks } from '../../data/products';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/';
+const title = 'Mejores sillas ergonómicas para teletrabajar en España';
+const description =
+  'Guía de sillas de oficina EN 1335 para teletrabajo en España: lumbar, malla, medidas en cm, perfiles físicos y qué sillas gaming descartamos.';
+
+const faq = [
+  {
+    q: '¿Hace falta que la silla declare la norma EN 1335?',
+    a: 'No es un sello mágico, pero indica que el fabricante se ha medido con una norma europea de sillas de oficina: dimensiones, seguridad y, en las partes aplicables, ensayos. Si la ficha no habla de EN 1335 ni publica recorridos en cm, estás comprando a ciegas.',
+  },
+  {
+    q: '¿Malla o tapizado?',
+    a: 'La malla ventila mejor en pisos sin climatización y suele mantener la forma si el bastidor es serio. Un tapizado denso puede ser más amable en invierno, pero si la espuma se hunde a los dos años el lumbar desaparece. En ambos casos importa más la regulación que el material.',
+  },
+  {
+    q: '¿Una silla gaming sirve para teletrabajar?',
+    a: 'Casi nunca. El respaldo de cubo, el asiento en pendiente y el cojín lumbar suelto están pensados para una estética de butaca de coche. Empujan la pelvis, adelantan la cabeza y no dejan apoyar los antebrazos en la mesa. Hay excepciones caras; la mayoría de ofertas no lo son.',
+  },
+  {
+    q: '¿Cada cuánto hay que cambiar de silla?',
+    a: 'Si el pistón pierde altura, el lumbar ya no se fija o la espuma no recupera, la silla ha terminado su vida útil aunque el tejido siga limpio. Una silla de gama media bien usada puede durar años; una de oferta que no se regula, meses.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Sillas ergonómicas', path: '/sillas-ergonomicas/' },
+  { name: title, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-03-12',
+      dateModified: '2026-12-30',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/sillas-ergonomicas/', label: 'Sillas ergonómicas' },
+      { label: 'Guía de sillas' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Guía pilar · Sillas</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>EN 1335 · medidas en cm</span>
+      </p>
+      <p class="lede">
+        Teletrabajar ocho horas en una silla de comedor es una forma lenta de
+        cobrarte el alquiler en la espalda. Esta guía no busca la silla más
+        fotografiada: busca la que se regula a tu cuerpo, aguanta la jornada y
+        se puede reparar en España.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Empieza por una verdad incómoda: muchas sillas que se venden como
+        ergonómicas solo tienen un respaldo alto y un nombre en inglés. La
+        ergonomía de una silla de oficina se juega en cuatro recorridos —altura
+        del asiento, profundidad, lumbar y brazos— y en si esos recorridos
+        cubren tu estatura. El resto es tapicería.
+      </p>
+      <p>
+        La norma <span class="measure">EN 1335</span> es la referencia europea
+        para sillas de oficina. No la recitamos para adornar la ficha: nos
+        sirve para exigir dimensiones, estabilidad y seguridad. Una silla de
+        teletrabajo serio debería poder sentar a un adulto con los pies en el
+        suelo, la cadera ligeramente por encima de la rodilla y los antebrazos
+        a la altura de la mesa.
+      </p>
+    </div>
+
+    <PostureDiagram />
+
+    <div class="prose">
+      <h2>Tabla técnica: qué pedir en la ficha</h2>
+      <p>
+        Si el vendedor no publica estas cifras, no hay comparación posible.
+        Los rangos de la tabla son objetivos de ajuste, no promesas de un
+        modelo concreto.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Qué pedir</th>
+            <th>Por qué importa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Altura del asiento</td>
+            <td class="num">aprox. 40–52 cm de recorrido útil</td>
+            <td>Los pies deben apoyar. Un pistón corto deja colgando a quien mide 160 cm; uno que no sube, a quien mide 190 cm.</td>
+          </tr>
+          <tr>
+            <td>Profundidad del asiento</td>
+            <td class="num">regulable, holgura 2–4 cm en la corva</td>
+            <td>Un asiento demasiado largo corta el riego detrás de las rodillas y empuja a sentarse en el borde.</td>
+          </tr>
+          <tr>
+            <td>Soporte lumbar</td>
+            <td>altura regulable, mejor también en profundidad</td>
+            <td>El lumbar tiene que coincidir con la curva de tu espalda, no con la foto del catálogo.</td>
+          </tr>
+          <tr>
+            <td>Reposabrazos</td>
+            <td>altura mínima; mejor 3D o 4D</td>
+            <td>Si no bajan, no puedes acercarte a la mesa y acabas con los hombros encogidos.</td>
+          </tr>
+          <tr>
+            <td>Carga máxima</td>
+            <td class="num">declarada en kg, con margen</td>
+            <td>Sin cifra no hay forma honesta de saber si el pistón y la base aguantan.</td>
+          </tr>
+          <tr>
+            <td>Base y ruedas</td>
+            <td class="num">5 radios; ruedas según suelo</td>
+            <td>En parqué o terrazo, unas ruedas duras marcan y resbalan. En alfombra, unas blandas se clavan.</td>
+          </tr>
+          <tr>
+            <td>Garantía</td>
+            <td>clara, con servicio en España o UE</td>
+            <td>Un pistón o un lumbar son piezas. Si no hay recambio, la silla es desechable.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Cómo ajustar la silla en diez minutos</h2>
+      <ol>
+        <li>Siéntate al fondo. Sube o baja el asiento hasta que los pies apoyen y las rodillas queden cerca de <span class="measure">90°</span>.</li>
+        <li>Acerca el lumbar a la curva baja de la espalda. No debe empujarte hacia delante.</li>
+        <li>Regula la profundidad: dos o tres dedos entre el borde del asiento y la corva.</li>
+        <li>Baja los brazos hasta que los hombros cuelguen sueltos y los antebrazos queden a la altura de la mesa.</li>
+        <li>Acerca la silla. Si los brazos chocan con el canto, súbelos o retíralos: la mesa manda.</li>
+      </ol>
+      <p>
+        Si no conoces tu altura de asiento de partida, usa la
+        <a href="/herramientas/calculadora-ergonomica/">calculadora ergonómica</a>.
+        Es una aproximación: el ajuste fino se hace con el cuerpo, no con la fórmula.
+      </p>
+
+      <h2>Perfiles reales</h2>
+      <h3>158 cm, seis horas, dormitorio de 9 m²</h3>
+      <p>
+        El riesgo es un asiento demasiado alto y demasiado profundo. Busca
+        recorrido bajo, profundidad regulable y una base que no coma el paso.
+        Un reposacabezas enorme sobra; un lumbar que baje de verdad, no.
+      </p>
+      <h3>174 cm, ocho horas, molestia lumbar</h3>
+      <p>
+        Es el perfil para el que están pensadas muchas mallas de gama media:
+        lumbar en altura, sincro o basculante con tensión, y brazos que dejen
+        escribir. Si a media tarde te sientas en el borde, revisa profundidad y
+        pantalla antes de culpar solo a la silla.
+      </p>
+      <h3>188 cm, cervical cargada, dos monitores</h3>
+      <p>
+        Necesitas asiento que suba, respaldo alto y, sobre todo, pantallas a la
+        altura de los ojos. Un reposacabezas fijo a la altura equivocada
+        empeora la cervical. Empieza por el
+        <a href="/iluminacion-monitores/brazos-monitor-barras-luz-escritorio/">brazo de monitor</a>.
+      </p>
+    </div>
+
+    <GuideBlocks
+      buyOnce={[
+        'Pide recorrido de asiento, profundidad y carga en kg por escrito en la ficha. Sin números, no hay compra seria.',
+        'Prefiere lumbar regulable y brazos que bajen lo bastante para meterlos bajo la mesa.',
+        'Comprueba garantía y si hay ruedas, pistón o reposabrazos de recambio. Una silla irreparable es cara aunque cueste poco.',
+        'Si puedes, siéntate 15 minutos con la mesa a la altura real de tu casa. El showroom no tiene tu radiador ni tu tablero.',
+      ]}
+      fit={[
+        'Estatura entre 160 y 185 cm, jornada de 6 horas o más, mesa de trabajo estable: una malla con lumbar regulable suele ser el punto de partida.',
+        'Por debajo de 165 cm o en 8–10 m²: prioriza compacta, asiento poco profundo y base contenida.',
+        'Por encima de 185 cm o más de 110 kg: exige altura máxima de asiento y carga declarada. El aspecto robusto no es un dato.',
+        'Molestia cervical: la silla ayuda en las pausas, pero el monitor alto resuelve más. No pagues un reposacabezas que no se regula.',
+      ]}
+      discard={[
+        'Sillas gaming con asiento de cubo, costuras de colores y cojín lumbar atado con gomas: inmovilizan la pelvis y adelantan la cabeza.',
+        'Sillas de comedor o taburetes «porque el salón es pequeño». Sin respaldo útil ni pistón, la jornada se paga en la zona lumbar.',
+        'Reposacabezas fijos de espuma y mallas que no publican ni un centímetro de recorrido.',
+        'Ofertas sin carga máxima ni norma de referencia. El precio bajo no compensa un pistón que baja solo a los cuatro meses.',
+      ]}
+    />
+
+    <div class="prose">
+      <h2>Selección por tipo de uso</h2>
+      <p>
+        No publicamos un ranking con estrellas. Agrupamos por encaje. El botón
+        lleva a la búsqueda actual en Amazon.es, no a un precio congelado.
+      </p>
+    </div>
+    {chairPicks.map((pick) => <ProductPick pick={pick} />)}
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import { amazonLinkAttrs, amazonSearchUrl } from '../config/site';
+
+interface Props {
+  query: string;
+  label?: string;
+}
+
+const { query, label = 'Ver precio actual en Amazon.es' } = Astro.props;
+---
+
+<a class="btn" href={amazonSearchUrl(query)} {...amazonLinkAttrs}>{label}</a>

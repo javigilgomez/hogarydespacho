@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Cómo analizamos', path: '/como-analizamos/' },
+];
+---
+
+<BaseLayout
+  title="Cómo analizamos sillas, mesas y ayudas"
+  description="Método editorial de Hogar y Despacho: medidas en cm, cargas en kg, norma EN 1335, garantía en España y descartes explícitos."
+  canonicalPath="/como-analizamos/"
+  jsonLd={breadcrumbSchema(crumbs)}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Cómo analizamos' }]} />
+  <article class="wrap article prose">
+    <h1>Cómo analizamos</h1>
+    <p>
+      No somos un laboratorio acreditado ni un servicio de prevención. Somos
+      una redacción que cruza fichas técnicas, normas públicas, medidas de
+      viviendas españolas y el uso real de un puesto de teletrabajo. Cuando un
+      dato no está en la ficha, lo decimos.
+    </p>
+    <h2>Qué comprobamos</h2>
+    <ol>
+      <li>
+        <strong>Medidas.</strong> Alturas, fondos y recorridos en
+        <span class="measure">cm</span>. Una silla «universal» que no baja de
+        <span class="measure">45 cm</span> no es universal.
+      </li>
+      <li>
+        <strong>Carga y norma.</strong> Kilogramos declarados y, en sillas de
+        oficina, referencia a <span class="measure">EN 1335</span> cuando el
+        fabricante la publica.
+      </li>
+      <li>
+        <strong>Regulación útil.</strong> Lumbar que se mueve, brazos que no
+        chocan con la mesa, reposacabezas que no empuja la cabeza.
+      </li>
+      <li>
+        <strong>Estabilidad.</strong> En elevables, el tambaleo a altura de pie
+        pesa más que el número de memorias del mando.
+      </li>
+      <li>
+        <strong>Durabilidad en España.</strong> Garantía, tornillería, ruedas,
+        pistón y posibilidad de recambio. Comprar una vez exige poder reparar.
+      </li>
+      <li>
+        <strong>Encaje espacial.</strong> Una pieza puede ser correcta y no
+        caber en <span class="measure">8–10 m²</span>.
+      </li>
+    </ol>
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No copiamos rankings de Amazon ni puntuaciones de usuarios como si fueran un ensayo.</li>
+      <li>No prometemos curar una lesión. Si hay dolor persistente, el siguiente paso es un profesional sanitario.</li>
+      <li>No actualizamos un precio a mano: el enlace lleva al precio actual.</li>
+    </ul>
+    <h2>Bloques fijos de cada guía</h2>
+    <p>
+      Toda guía pilar incluye «Compra una vez, compra bien», «Para qué físico y
+      espacio encaja» y «Qué descartamos y por qué». Si un texto no puede
+      rellenar esos tres bloques con concreción, no está terminado.
+    </p>
+  </article>
+</BaseLayout>

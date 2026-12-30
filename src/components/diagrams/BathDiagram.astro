@@ -1,0 +1,47 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = 'Baño doméstico: barra anclada en pared firme, asiento estable y suelo libre. Las ventosas no sustituyen un anclaje que soporte el peso del cuerpo.',
+} = Astro.props;
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 720 400" role="img" aria-labelledby="bath-title bath-desc">
+    <title id="bath-title">Esquema de apoyos en el baño</title>
+    <desc id="bath-desc">Planta sencilla de ducha e inodoro con barra de apoyo y asiento.</desc>
+    <rect width="720" height="400" fill="#FFFcf7"></rect>
+    <rect x="70" y="50" width="360" height="300" fill="none" stroke="#22201D" stroke-width="1.5"></rect>
+    <text x="70" y="38" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="12">baño · cotas orientativas</text>
+
+    <rect x="90" y="70" width="150" height="150" fill="#EFEAE0" stroke="#4A6B5D"></rect>
+    <text x="118" y="140" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="12">ducha</text>
+    <rect x="108" y="168" width="54" height="36" fill="none" stroke="#22201D"></rect>
+    <text x="112" y="190" fill="#22201D" font-family="IBM Plex Mono, monospace" font-size="11">asiento</text>
+    <line x1="240" y1="86" x2="240" y2="200" stroke="#A65E3E" stroke-width="4"></line>
+    <text x="248" y="120" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">barra</text>
+    <text x="248" y="136" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="12">anclada</text>
+
+    <rect x="280" y="250" width="70" height="70" rx="8" fill="none" stroke="#22201D"></rect>
+    <text x="292" y="290" fill="#22201D" font-family="IBM Plex Mono, monospace" font-size="11">inodoro</text>
+    <rect x="268" y="238" width="94" height="14" fill="#4A6B5D"></rect>
+    <text x="250" y="232" fill="#4A6B5D" font-family="IBM Plex Mono, monospace" font-size="11">alza estable</text>
+
+    <path d="M160 250 L160 320 L250 320" fill="none" stroke="#A65E3E" stroke-width="1.4"></path>
+    <text x="168" y="314" fill="#A65E3E" font-family="IBM Plex Mono, monospace" font-size="11">paso libre</text>
+
+    <text x="470" y="90" fill="#22201D" font-family="IBM Plex Mono, monospace" font-size="16">Antes de comprar</text>
+    <text x="470" y="130" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">1. Mide plato, taza y pared.</text>
+    <text x="470" y="160" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">2. La barra va a soporte firme.</text>
+    <text x="470" y="190" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">3. El asiento drena y no baila.</text>
+    <text x="470" y="220" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">4. El alza no deja los pies</text>
+    <text x="470" y="242" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">   colgando.</text>
+    <text x="470" y="272" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">5. Luz de noche y suelo seco.</text>
+    <text x="470" y="310" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">Si hay caídas o dudas de</text>
+    <text x="470" y="332" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">transferencia, consulta antes</text>
+    <text x="470" y="354" fill="#5C574F" font-family="IBM Plex Mono, monospace" font-size="13">a un profesional.</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
