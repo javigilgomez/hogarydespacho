@@ -1,0 +1,285 @@
+---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import Faq from '../../components/Faq.astro';
+import { amazonLinkAttrs, amazonProductUrl } from '../../config/site';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/espacios-pequenos/mejores-cajoneras-organizadores-bajo-escritorio/';
+const title = 'Mejores cajoneras y organizadores bajo escritorio para despachos en casa';
+const description =
+  'Comparativa de cajoneras con ruedas, cajones colgantes y bandejas pasacables bajo escritorio para pisos en España. Medidas en cm, cargas reales y cuándo conviene no comprar nada.';
+
+const products = [
+  {
+    id: 'songmics-premontada',
+    name: 'SONGMICS Archivador Móvil de 3 Cajones Premontado (Acero)',
+    asin: 'B07NRX8XHK',
+    type: 'Cajonera metálica con ruedas',
+    profile: 'Archivo A4 / carpetas colgantes y uso diario intensivo',
+    keySpec: '3 cajones con cerradura, cuerpo de acero premontado y 5 ruedas con antivuelco',
+    cta: 'Ver SONGMICS premontado en Amazon.es',
+    why: 'Llega con la estructura de acero ya ensamblada: solo hay que atornillar las cinco ruedas y los tiradores. El cajón inferior admite carpetas colgantes y lleva rueda delantera central para evitar que la cajonera vuelque al abrirlo cargado.',
+    fit: 'Escritorios de al menos 120 cm de ancho donde guardas facturas, documentación A4 y periféricos pesados.',
+    skipIf: 'Tienes una mesa de 100 cm o menos: una cajonera de 39–40 cm de ancho te dejará menos de 60 cm libres para las piernas.',
+  },
+  {
+    id: 'songmics-acero',
+    name: 'SONGMICS Cajonera Metálica de 3 Cajones con Cerradura',
+    asin: 'B0895HFSP8',
+    type: 'Cajonera metálica compacta',
+    profile: 'Despachos en habitaciones de 8–10 m² y mesas estándar',
+    keySpec: 'Chapa de acero con cerradura central, 3 cajones y ruedas bloqueables',
+    cta: 'Ver SONGMICS 3 cajones en Amazon.es',
+    why: 'Aprovecha la altura libre bajo tableros estándar de 72–75 cm sin comerse el paso de la habitación. Las ruedas delanteras con freno permiten sacarla cuando pasas la aspiradora y fijarla para que no se desplace al abrir un cajón lleno.',
+    fit: 'Quien busca almacenaje cerrado bajo mesa con llave y facilidad para mover el módulo por el piso.',
+    skipIf: 'Usas un escritorio elevable que bajas por debajo de 65 cm al sentarte: comprueba la altura exacta con ruedas antes de meterla debajo.',
+  },
+  {
+    id: 'vasagle-madera',
+    name: 'VASAGLE Archivador con Cerradura de 2 Cajones y 5 Ruedas',
+    asin: 'B07QC5KN2G',
+    type: 'Cajonera en acabado madera',
+    profile: 'Salones y dormitorios donde el acero desentona',
+    keySpec: '2 cajones amplios con rieles para carpetas, cerradura y 5 ruedas',
+    cta: 'Ver VASAGLE 2 cajones en Amazon.es',
+    why: 'Cuando el despacho convive con la cama o el sofá del salón, una caja de chapa fría canta demasiado. Este modelo combina tablero en tono madera con rieles para carpetas colgantes y quinta rueda antivuelco en el cajón inferior.',
+    fit: 'Puestos integrados en salón o dormitorio con mesa de roble o melamina cálida.',
+    skipIf: 'Prefieres llegar y usar sin montaje: requiere ensamblar el cuerpo completo con tornillería antes de cargarlo.',
+  },
+  {
+    id: 'maclean-colgante',
+    name: 'Maclean MC-875 — Cajón Colgante Deslizable Bajo Escritorio',
+    asin: 'B084274FZR',
+    type: 'Cajón colgante bajo tablero',
+    profile: 'Escritorios elevables y mesas estrechas sin sitio en el suelo',
+    keySpec: 'Guías deslizantes bajo tablero, carga máxima de 5 kg',
+    cta: 'Ver Maclean MC-875 en Amazon.es',
+    why: 'Se atornilla directamente a la cara inferior del tablero y sube y baja solidario con la mesa si usas un standing desk. Deja el suelo despejado para las piernas y guarda cuadernos, cargadores, ratón y bolígrafos a mano.',
+    fit: 'Mesas de 100–120 cm o escritorios elevables donde no cabe una cajonera de suelo.',
+    skipIf: 'Tu tablero es de cristal, tiene menos de 18 mm de grosor o lleva un travesaño metálico central justo en la zona delantera donde irían las guías.',
+  },
+  {
+    id: 'bandeja-cables',
+    name: 'Bandeja Metálica Organizador de Cables Bajo Escritorio sin Taladro',
+    asin: 'B0CMTFWNYW',
+    type: 'Bandeja pasacables con abrazadera',
+    profile: 'Esconder regleta y transformadores sin agujerear la mesa',
+    keySpec: 'Fijación por pinza sin taladro, estructura metálica abierta y ventilada',
+    cta: 'Ver bandeja pasacables en Amazon.es',
+    why: 'Saca del suelo la regleta, el cargador del portátil y el bloque de alimentación del monitor sin tocar el taladro. La rejilla abierta deja ventilar los transformadores y evita enredos al limpiar o al subir una mesa elevable.',
+    fit: 'Pisos de alquiler, mesas de madera maciza que prefieres no perforar y escritorios elevables.',
+    skipIf: 'El canto trasero de tu mesa tiene un faldón vertical grueso o la mesa está pegada contra una pared sin 3–4 cm de margen para la abrazadera.',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Qué altura libre mínima necesito bajo el escritorio para meter una cajonera con ruedas?',
+    a: 'Mide desde el suelo hasta la cara inferior del tablero o del travesaño metálico, descontando el grosor del tablero. La mayoría de cajoneras con ruedas miden entre 56 y 62 cm de alto, así que en una mesa fija de 72–75 cm entran con margen; en escritorios elevables conviene comprobar tu altura mínima sentado para no golpear la cajonera al bajar.',
+  },
+  {
+    q: '¿Cuántos centímetros libres deben quedar para las piernas si pongo una cajonera debajo?',
+    a: 'Reserva al menos 60 cm de ancho despejado para las rodillas y los muslos, mejor 65–70 cm si giras la silla con frecuencia. En una mesa de 120 cm con una cajonera de 40 cm te quedan 80 cm útiles; en una mesa de 90 o 100 cm la cajonera acaba obligándote a sentarte torcido.',
+  },
+  {
+    q: '¿Es seguro atornillar un cajón colgante en un tablero fino o de cartón nido de abeja?',
+    a: 'En tableros huecos de tipo nido de abeja (muy comunes en mesas económicas de menos de 20 mm) los tornillos cortos se aflojan en cuanto metes peso. Para un cajón colgante conviene tener al menos 18–25 mm de aglomerado denso, MDF o madera maciza, y comprobar antes dónde pasa el bastidor metálico.',
+  },
+  {
+    q: '¿Qué conviene más en un escritorio elevable: cajonera en el suelo o cajón colgante + bandeja de cables?',
+    a: 'La bandeja de cables atornillada o con pinza es casi imprescindible porque permite que la regleta suba y baje con un solo cable hacia el enchufe de pared. El cajón colgante acompaña el movimiento de la mesa sin riesgo de choque; si además necesitas archivar papel A4, coloca la cajonera con ruedas fuera del recorrido de bajada o a un lateral.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Espacios pequeños', path: '/espacios-pequenos/' },
+  { name: 'Cajoneras y organizadores bajo escritorio', path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2026-12-31',
+      dateModified: '2026-12-31',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs
+    items={[
+      { href: '/', label: 'Inicio' },
+      { href: '/espacios-pequenos/', label: 'Espacios pequeños' },
+      { label: 'Cajoneras y organizadores' },
+    ]}
+  />
+  <article class="wrap article">
+    <header class="article-header">
+      <p class="kicker">Espacios pequeños · Distribución y orden</p>
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span>Actualizada diciembre 2026</span>
+        <span>Medidas en cm · Hogar y despacho</span>
+      </p>
+      <p class="lede">
+        En un escritorio de 100 a 140 cm, dos cuadernos, el cargador del
+        portátil y un montón de facturas bastan para quedarte sin sitio para el
+        ratón. Aquí comparamos cajoneras con ruedas, cajones colgantes y
+        bandejas pasacables fijándonos en lo que suele arruinar la compra: la
+        altura libre bajo el tablero, el ancho real que queda para las rodillas
+        y el peso que aguantan las guías.
+      </p>
+    </header>
+
+    <EditorialPhoto
+      src="/images/guia-espacios.jpg"
+      alt="Rincón de despacho compacto integrado en un salón luminoso con estanterías de roble y escritorio ordenado"
+      caption="Almacenaje bajo escritorio · Orden sin robar espacio de paso"
+      eager
+    />
+
+    <div class="prose">
+      <p>
+        Antes de elegir modelo conviene tomar tres medidas con el metro en la
+        mano. Primero, la altura libre real desde el suelo hasta el travesaño
+        inferior de la mesa (una mesa de <span class="measure">74 cm</span> con
+        tablero de <span class="measure">25 mm</span> y barra metálica de
+        <span class="measure">4 cm</span> deja <span class="measure">67,5 cm</span>
+        útiles). Segundo, el ancho entre patas: resta unos
+        <span class="measure">40 cm</span> para una cajonera estándar y
+        comprueba que te sobren al menos <span class="measure">60 cm</span> para
+        las piernas. Tercero, el grosor y el canto trasero del tablero si vas a
+        usar abrazaderas sin taladro.
+      </p>
+      <p>
+        Si todavía estás definiendo dónde encajar la mesa en una habitación de
+        8–10 m², revisa antes la
+        <a href="/espacios-pequenos/montar-despacho-ergonomico-habitacion-pequena/">guía de distribución para habitaciones pequeñas</a>
+        y calcula tu altura de sentado en la
+        <a href="/herramientas/calculadora-ergonomica/">calculadora ergonómica</a>.
+      </p>
+
+      <h2>Tabla comparativa: 5 soluciones reales bajo escritorio</h2>
+      <p>
+        Seleccionamos cinco modelos disponibles en Amazon.es que cubren los tres
+        escenarios habituales en pisos españoles: archivo en suelo, almacenaje
+        colgante sin ocupar suelo y gestión de regletas sin taladrar.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Formato</th>
+            <th>Para qué encaja</th>
+            <th>Enlace</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            products.map((item) => (
+              <tr>
+                <td>
+                  <strong><a href={'#' + item.id}>{item.name}</a></strong>
+                </td>
+                <td>{item.type}</td>
+                <td>{item.keySpec}</td>
+                <td>
+                  <a href={amazonProductUrl(item.asin)} {...amazonLinkAttrs}>
+                    Ver en Amazon.es →
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Análisis individual por tipo de escritorio</h2>
+    </div>
+
+    {
+      products.map((item) => (
+        <article class="pick" id={item.id}>
+          <h3>{item.name}</h3>
+          <p class="band">{item.type} · {item.profile}</p>
+          <p>{item.why}</p>
+          <p><strong>Encaja si:</strong> {item.fit}</p>
+          <p><strong>Pasa de largo si:</strong> {item.skipIf}</p>
+          <div class="cta-row">
+            <AmazonCta asin={item.asin} label={item.cta} />
+          </div>
+        </article>
+      ))
+    }
+
+    <div class="prose">
+      <h2>Cómo combinar almacenaje con un escritorio elevable</h2>
+      <p>
+        En un
+        <a href="/escritorios-elevables/mejores-escritorios-elevables-doble-motor/">escritorio elevable de doble motor</a>,
+        todo lo que vaya en el suelo permanece fijo mientras el tablero sube y
+        baja entre <span class="measure">65 y 125 cm</span>. Si guardas una
+        cajonera con ruedas justo debajo, programa un tope mínimo de bajada con
+        al menos <span class="measure">3 cm</span> de margen o colócala a un
+        costado para no disparar el sensor anticolisión cada mañana.
+      </p>
+      <p>
+        La bandeja de cables sí debe ir solidaria al tablero. Al fijar la
+        regleta debajo de la mesa, solo baja un cable de alimentación hacia el
+        enchufe de la pared con un bucle holgado para llegar a la altura de pie
+        sin tirones.
+      </p>
+    </div>
+
+    <section class="block ink" id="cuando-no-comprar">
+      <h2>Cuándo NO comprar</h2>
+      <ul>
+        <li>
+          <strong>Tu escritorio mide menos de 100 cm de ancho:</strong> meter una
+          cajonera de 39–42 cm debajo te obliga a girar la cadera o dejar una
+          pierna fuera de escuadra durante toda la jornada. En mesas estrechas
+          rinde más una balda en pared o un cajón colgante plano.
+        </li>
+        <li>
+          <strong>Trabajas casi sin papel y solo tienes cables a la vista:</strong>
+          una cajonera con ruedas acaba acumulando trastos y comiéndose el paso
+          de la silla. Con una bandeja pasacables con abrazadera y un par de
+          bridas de velcro resuelves el problema gastando mucho menos.
+        </li>
+        <li>
+          <strong>Tu mesa tiene faldón delantero bajo o barra central gruesa:</strong>
+          muchas mesas de comedor adaptadas a despacho dejan menos de 60 cm
+          libres bajo el faldón. Ahí una cajonera de suelo no entra y un cajón
+          colgante reduce demasiado el espacio para los muslos.
+        </li>
+        <li>
+          <strong>Tu escritorio elevable baja por debajo de 65 cm para tu estatura:</strong>
+          si mides menos de 165 cm y bajas el tablero cerca de 63–65 cm al
+          sentarte, una cajonera de 60 cm con ruedas quedará encajada y te
+          impedirá bajar la mesa a tu altura cómoda.
+        </li>
+      </ul>
+    </section>
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>

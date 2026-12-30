@@ -5,7 +5,7 @@ import { clusters, site, tools } from '../config/site';
 import { websiteSchema } from '../lib/schema';
 
 const description =
-  'Guías de ergonomía, teletrabajo y mobiliario duradero para casas en España. Sillas EN 1335, escritorios elevables, luz de monitor y despachos de 8–10 m².';
+  'Guías de ergonomía, teletrabajo y mobiliario duradero para casas en España. Sillas EN 1335, escritorios elevables, cajoneras bajo mesa, luz de monitor y despachos de 8–10 m².';
 
 const photos: Record<string, { src: string; alt: string }> = {
   'sillas-ergonomicas': {
@@ -29,6 +29,24 @@ const photos: Record<string, { src: string; alt: string }> = {
     alt: 'Despacho en casa luminoso con mesa de roble, silla ergonómica, lámpara de cerámica y olivo de interior',
   },
 };
+
+const featuredGuides = [
+  ...clusters.map((c) => ({
+    href: c.guideHref,
+    kicker: c.title,
+    title: c.guideTitle,
+    summary: c.summary,
+    photo: photos[c.slug],
+  })),
+  {
+    href: '/espacios-pequenos/mejores-cajoneras-organizadores-bajo-escritorio/',
+    kicker: 'Espacios pequeños · Nueva guía',
+    title: 'Mejores cajoneras y organizadores bajo escritorio para despachos en casa',
+    summary:
+      'Cajoneras con ruedas, cajones colgantes y bandejas pasacables sin taladro: medidas reales en cm para despejar el tablero sin sacrificar sitio para las piernas.',
+    photo: photos['espacios-pequenos'],
+  },
+];
 ---
 
 <BaseLayout
@@ -42,10 +60,10 @@ const photos: Record<string, { src: string; alt: string }> = {
       <p class="hero-eyebrow">Cuaderno 01 · Teletrabajo en casa</p>
       <h1>La espalda <em>no se negocia</em> con una silla de oferta.</h1>
       <p class="lede">
-        Hogar y Despacho es una revista práctica de interiorismo y ergonomía
-        para pisos españoles. Medimos en centímetros, hablamos de la norma
-        EN 1335 y decimos cuándo no hace falta comprar nada: a veces basta
-        subir el monitor.
+        Guías prácticas de ergonomía y mobiliario pensadas para pisos en España.
+        Trabajamos con medidas en centímetros, cargas en kilos y norma EN 1335,
+        y avisamos cuando basta con subir la pantalla o despejar el tablero en
+        lugar de cambiar todo el puesto.
       </p>
       <div class="cta-row">
         <a class="btn" href="/sillas-ergonomicas/mejores-sillas-ergonomicas-teletrabajo-espana/">Leer la guía de sillas</a>
@@ -82,10 +100,11 @@ const photos: Record<string, { src: string; alt: string }> = {
 
   <section class="manifesto">
     <div class="wrap manifesto-inner">
-      <p class="kicker">Manifiesto</p>
+      <p class="kicker">Criterio editorial</p>
       <blockquote>
-        Comprar una vez, ajustar con paciencia y descartar lo que destroza la
-        postura aunque el marketing lo llame gaming, premium o ergonómico.
+        Exigimos fichas con recorridos en centímetros, carga máxima en kilos y
+        garantía en la Unión Europea. Si una pieza falla en estabilidad o en
+        regulaciones básicas, se queda fuera aunque sea superventas.
       </blockquote>
     </div>
   </section>
@@ -97,18 +116,18 @@ const photos: Record<string, { src: string; alt: string }> = {
     </div>
     <div class="photo-grid">
       {
-        clusters.map((cluster) => (
-          <a class="photo-card" href={cluster.guideHref}>
+        featuredGuides.map((guide) => (
+          <a class="photo-card" href={guide.href}>
             <div class="thumb">
               <picture>
-                <source srcset={photos[cluster.slug].src.replace('.jpg', '.webp')} type="image/webp" />
-                <img src={photos[cluster.slug].src} alt={photos[cluster.slug].alt} width="1152" height="864" loading="lazy" decoding="async" />
+                <source srcset={guide.photo.src.replace('.jpg', '.webp')} type="image/webp" />
+                <img src={guide.photo.src} alt={guide.photo.alt} width="1152" height="864" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="body">
-              <p class="kicker">{cluster.title}</p>
-              <h3>{cluster.guideTitle}</h3>
-              <p class="muted">{cluster.summary}</p>
+              <p class="kicker">{guide.kicker}</p>
+              <h3>{guide.title}</h3>
+              <p class="muted">{guide.summary}</p>
               <span class="more">Leer la guía →</span>
             </div>
           </a>
@@ -123,8 +142,8 @@ const photos: Record<string, { src: string; alt: string }> = {
         <p class="kicker">Herramientas · Cálculo en cm</p>
         <h2>Antes de comprar, mide.</h2>
         <p>
-          Dos utilidades ligeras, en el navegador, para pasar de la intuición a
-          centímetros. No guardan datos ni sustituyen una valoración presencial.
+          Dos utilidades ligeras que corren en el navegador para sacar tus cotas
+          orientativas de silla, mesa y monitor en centímetros.
         </p>
         <div class="cta-row">
           <a class="btn" href="/herramientas/">Ver todas las herramientas</a>
@@ -149,8 +168,8 @@ const photos: Record<string, { src: string; alt: string }> = {
 
   <section class="wrap section">
     <div class="section-head">
-      <h2>Cinco cuadernos</h2>
-      <span>Índice</span>
+      <h2>Cinco áreas del puesto y la casa</h2>
+      <span>Índice por función</span>
     </div>
     <div class="cluster-index">
       {

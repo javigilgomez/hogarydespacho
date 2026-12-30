@@ -27,9 +27,9 @@ export const chairPicks: ProductPick[] = [
     query: 'silla oficina ergonomica malla lumbar regulable EN 1335',
     band: {
       label: 'Rango orientativo: 150–280 €',
-      note: 'Gama de teletrabajo serio, no de catálogo gaming.',
+      note: 'Pensada para jornadas de 6 a 9 horas de oficina en casa.',
     },
-    why: 'Malla transpirable, lumbar que se mueve en altura y brazos 3D o 4D. Es el punto donde una silla deja de ser un asiento y empieza a ser una herramienta.',
+    why: 'Malla transpirable, lumbar regulable en altura y brazos ajustables. Cubre los ajustes básicos para jornadas largas sin disparar el presupuesto.',
     fit: 'Personas de 160–185 cm que pasan 6–9 horas sentadas y sudan o se cargan la zona lumbar.',
     skipIf: 'Si mides menos de 155 cm o más de 190 cm, exige ficha con recorrido de asiento y profundidad regulable; muchas mallas «universales» no lo son.',
   },
@@ -41,7 +41,7 @@ export const chairPicks: ProductPick[] = [
     query: 'silla oficina ergonomica asiento regulable profundidad compacta',
     band: {
       label: 'Rango orientativo: 120–220 €',
-      note: 'Prioriza recorrido de asiento y base contenida, no el respaldo enorme.',
+      note: 'Prioriza recorrido bajo del pistón y base contenida para habitaciones justas.',
     },
     why: 'Un asiento demasiado profundo corta la circulación detrás de las rodillas. En 8–10 m², una base de 60 cm de diámetro también importa.',
     fit: 'Estatura por debajo de 165 cm, o despacho donde cada centímetro de paso cuenta.',
@@ -69,7 +69,7 @@ export const chairPicks: ProductPick[] = [
     query: 'silla oficina ergonomica carga 150 kg asiento alto',
     band: {
       label: 'Rango orientativo: 250–450 €',
-      note: 'Mira la carga máxima y la altura máxima del asiento, no el aspecto robusto.',
+      note: 'Comprueba la carga máxima declarada en kg y la altura máxima del pistón antes de elegir.',
     },
     why: 'Por encima de 185 cm o con más masa corporal, un pistón corto y un asiento estrecho convierten cualquier jornada en un apaño.',
     fit: 'Estatura alta, necesidad de asiento por encima de 50 cm, o usuarios que superan los 110 kg.',
