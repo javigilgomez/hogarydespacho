@@ -6,6 +6,8 @@ export type PriceBand = {
 export type ProductPick = {
   id: string;
   name: string;
+  asin: string;
+  ctaLabel: string;
   query: string;
   band: PriceBand;
   why: string;
@@ -19,7 +21,9 @@ export const priceDisclaimer =
 export const chairPicks: ProductPick[] = [
   {
     id: 'malla-media',
-    name: 'Silla de malla con lumbar regulable (gama media)',
+    name: 'SIHOO M18 — Silla de malla con lumbar regulable (gama media)',
+    asin: 'B07GNDDNMW',
+    ctaLabel: 'Ver SIHOO M18 en Amazon.es',
     query: 'silla oficina ergonomica malla lumbar regulable EN 1335',
     band: {
       label: 'Rango orientativo: 150–280 €',
@@ -31,7 +35,9 @@ export const chairPicks: ProductPick[] = [
   },
   {
     id: 'compacta',
-    name: 'Silla compacta para estaturas bajas y habitaciones justas',
+    name: 'SIHOO M102C — Silla compacta para estaturas bajas y habitaciones justas',
+    asin: 'B0CLLRNFB8',
+    ctaLabel: 'Ver SIHOO M102C en Amazon.es',
     query: 'silla oficina ergonomica asiento regulable profundidad compacta',
     band: {
       label: 'Rango orientativo: 120–220 €',
@@ -43,7 +49,9 @@ export const chairPicks: ProductPick[] = [
   },
   {
     id: 'alta-jornada',
-    name: 'Silla de respaldo alto con reposacabezas útil',
+    name: 'SIHOO M57 — Silla de respaldo alto con reposacabezas útil',
+    asin: 'B07BDFW1Y7',
+    ctaLabel: 'Ver SIHOO M57 en Amazon.es',
     query: 'silla oficina ergonomica reposacabezas regulable cervical',
     band: {
       label: 'Rango orientativo: 220–400 €',
@@ -55,7 +63,9 @@ export const chairPicks: ProductPick[] = [
   },
   {
     id: 'alta-carga',
-    name: 'Silla de oficina de mayor recorrido y carga declarada',
+    name: 'SIHOO Doro C300 — Silla de oficina de mayor recorrido y carga declarada',
+    asin: 'B0C3T865C2',
+    ctaLabel: 'Ver SIHOO Doro C300 en Amazon.es',
     query: 'silla oficina ergonomica carga 150 kg asiento alto',
     band: {
       label: 'Rango orientativo: 250–450 €',
@@ -70,7 +80,9 @@ export const chairPicks: ProductPick[] = [
 export const deskPicks: ProductPick[] = [
   {
     id: 'doble-motor',
-    name: 'Escritorio elevable de doble motor',
+    name: 'FlexiSpot 140×70 Doble Motor — Escritorio elevable de doble motor',
+    asin: 'B0D9B2ST4N',
+    ctaLabel: 'Ver FlexiSpot 140×70 Doble Motor en Amazon.es',
     query: 'escritorio elevable electrico doble motor estable',
     band: {
       label: 'Rango orientativo: 280–550 €',
@@ -82,7 +94,9 @@ export const deskPicks: ProductPick[] = [
   },
   {
     id: 'tablero-compacto',
-    name: 'Elevable compacto para habitación de 8–10 m²',
+    name: 'FlexiSpot 120×60 Doble Motor — Elevable compacto para habitación de 8–10 m²',
+    asin: 'B0DFQ4H14N',
+    ctaLabel: 'Ver FlexiSpot 120×60 Doble Motor en Amazon.es',
     query: 'escritorio elevable electrico 120 cm compacto',
     band: {
       label: 'Rango orientativo: 220–420 €',
@@ -94,7 +108,9 @@ export const deskPicks: ProductPick[] = [
   },
   {
     id: 'bastidor',
-    name: 'Bastidor elevable para tablero propio',
+    name: 'FlexiSpot EC5 Plus — Bastidor elevable para tablero propio',
+    asin: 'B0DN1HMXHX',
+    ctaLabel: 'Ver FlexiSpot EC5 Plus en Amazon.es',
     query: 'bastidor escritorio elevable doble motor',
     band: {
       label: 'Rango orientativo: 200–400 € (solo estructura)',
@@ -109,7 +125,9 @@ export const deskPicks: ProductPick[] = [
 export const monitorPicks: ProductPick[] = [
   {
     id: 'brazo',
-    name: 'Brazo de monitor con VESA 75/100',
+    name: 'HUANUO 13–32" VESA — Brazo de monitor con VESA 75/100',
+    asin: 'B0DFQ7ZLY8',
+    ctaLabel: 'Ver HUANUO 13–32" VESA en Amazon.es',
     query: 'brazo monitor escritorio VESA 75 100 regulable',
     band: {
       label: 'Rango orientativo: 25–80 €',
@@ -121,7 +139,9 @@ export const monitorPicks: ProductPick[] = [
   },
   {
     id: 'brazo-doble',
-    name: 'Brazo doble para dos monitores',
+    name: 'HUANUO Doble 13–32" — Brazo doble para dos monitores',
+    asin: 'B07ZNGT8K4',
+    ctaLabel: 'Ver HUANUO Doble 13–32" en Amazon.es',
     query: 'brazo doble monitor escritorio VESA',
     band: {
       label: 'Rango orientativo: 45–120 €',
@@ -133,7 +153,9 @@ export const monitorPicks: ProductPick[] = [
   },
   {
     id: 'barra-luz',
-    name: 'Barra de luz de monitor asimétrica',
+    name: 'BenQ ScreenBar Pro — Barra de luz de monitor asimétrica',
+    asin: 'B0CZ94MB2R',
+    ctaLabel: 'Ver BenQ ScreenBar Pro en Amazon.es',
     query: 'barra luz monitor escritorio sin reflejos',
     band: {
       label: 'Rango orientativo: 30–90 €',
@@ -148,7 +170,9 @@ export const monitorPicks: ProductPick[] = [
 export const smallSpacePicks: ProductPick[] = [
   {
     id: 'mesa-fondo',
-    name: 'Mesa de 60–70 cm de fondo para habitación estrecha',
+    name: 'VASAGLE 120×60 con estantes — Mesa de 60–70 cm de fondo para habitación estrecha',
+    asin: 'B0D86JXS3H',
+    ctaLabel: 'Ver VASAGLE 120×60 con estantes en Amazon.es',
     query: 'escritorio 120x60 oficina compacto',
     band: {
       label: 'Rango orientativo: 80–250 €',
@@ -160,7 +184,9 @@ export const smallSpacePicks: ProductPick[] = [
   },
   {
     id: 'bandeja-cables',
-    name: 'Bandeja y canaleta para gestión de cables',
+    name: 'Bandeja bajo mesa sin taladro — Bandeja y canaleta para gestión de cables',
+    asin: 'B0DWMXMSDS',
+    ctaLabel: 'Ver Bandeja bajo mesa sin taladro en Amazon.es',
     query: 'bandeja cables escritorio canaleta',
     band: {
       label: 'Rango orientativo: 15–40 €',
@@ -172,7 +198,9 @@ export const smallSpacePicks: ProductPick[] = [
   },
   {
     id: 'carro',
-    name: 'Carro estrecho o estantería de poca profundidad',
+    name: 'SONGMICS Carro estrecho 4 niveles — Carro estrecho o estantería de poca profundidad',
+    asin: 'B07W8GFTFQ',
+    ctaLabel: 'Ver SONGMICS Carro estrecho 4 niveles en Amazon.es',
     query: 'carro auxiliar estrecho oficina ruedas',
     band: {
       label: 'Rango orientativo: 30–80 €',
@@ -187,7 +215,9 @@ export const smallSpacePicks: ProductPick[] = [
 export const homeAdaptPicks: ProductPick[] = [
   {
     id: 'alzador-inodoro',
-    name: 'Alzador de inodoro con o sin reposabrazos',
+    name: 'KMINA Elevador WC con reposabrazos — Alzador de inodoro con o sin reposabrazos',
+    asin: 'B0DKXTTNYN',
+    ctaLabel: 'Ver KMINA Elevador WC con reposabrazos en Amazon.es',
     query: 'alzador inodoro adultos mayores reposabrazos',
     band: {
       label: 'Rango orientativo: 25–80 €',
@@ -199,7 +229,9 @@ export const homeAdaptPicks: ProductPick[] = [
   },
   {
     id: 'asiento-ducha',
-    name: 'Asiento o taburete de ducha antideslizante',
+    name: 'KMINA Taburete de ducha regulable — Asiento o taburete de ducha antideslizante',
+    asin: 'B0BF5Q7JPM',
+    ctaLabel: 'Ver KMINA Taburete de ducha regulable en Amazon.es',
     query: 'taburete ducha mayores antideslizante',
     band: {
       label: 'Rango orientativo: 25–70 €',
@@ -211,7 +243,9 @@ export const homeAdaptPicks: ProductPick[] = [
   },
   {
     id: 'barra-apoyo',
-    name: 'Barra de apoyo para baño (instalación firme)',
+    name: 'Mobiclinic Barra abatible 60 cm — Barra de apoyo para baño (instalación firme)',
+    asin: 'B0HL8NSFNN',
+    ctaLabel: 'Ver Mobiclinic Barra abatible 60 cm en Amazon.es',
     query: 'barra apoyo baño acero inoxidable mayores',
     band: {
       label: 'Rango orientativo: 15–50 €',
@@ -223,7 +257,9 @@ export const homeAdaptPicks: ProductPick[] = [
   },
   {
     id: 'incorporador',
-    name: 'Asidero o barandilla de cama para incorporarse',
+    name: 'KMINA Barandilla de cama abatible — Asidero o barandilla de cama para incorporarse',
+    asin: 'B0CNKGMWXT',
+    ctaLabel: 'Ver KMINA Barandilla de cama abatible en Amazon.es',
     query: 'barandilla cama adultos ayuda incorporarse',
     band: {
       label: 'Rango orientativo: 30–90 €',

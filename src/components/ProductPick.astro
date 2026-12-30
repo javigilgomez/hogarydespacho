@@ -17,6 +17,6 @@ const { pick } = Astro.props;
   <p><strong>Pasa de largo si:</strong> {pick.skipIf}</p>
   <p class="muted">{pick.band.note}</p>
   <div class="cta-row">
-    <AmazonCta query={pick.query} />
+    <AmazonCta asin={pick.asin} query={pick.query} label={pick.ctaLabel} />
   </div>
 </article>
