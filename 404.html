@@ -1,8 +1,68 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Página no encontrada · Hogar y Despacho</title><meta name="description" content="Esta página no existe en Hogar y Despacho."><link rel="canonical" href="https://hogarydespacho.es/404.html"><meta property="og:site_name" content="Hogar y Despacho"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website"><meta property="og:title" content="Página no encontrada · Hogar y Despacho"><meta property="og:description" content="Esta página no existe en Hogar y Despacho."><meta property="og:url" content="https://hogarydespacho.es/404.html"><meta property="og:image" content="https://hogarydespacho.es/og-default.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Página no encontrada · Hogar y Despacho"><meta name="twitter:description" content="Esta página no existe en Hogar y Despacho."><meta name="twitter:image" content="https://hogarydespacho.es/og-default.svg"><script async src="https://www.googletagmanager.com/gtag/js?id=G-7HSSP0R88G"></script><script>(function(){const GA_MEASUREMENT_ID = "G-7HSSP0R88G";
-
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Página no encontrada · Hogar y Despacho</title><meta name="description" content="Esta página no existe en Hogar y Despacho."><link rel="canonical" href="https://hogarydespacho.es/404.html"><meta property="og:site_name" content="Hogar y Despacho"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website"><meta property="og:title" content="Página no encontrada · Hogar y Despacho"><meta property="og:description" content="Esta página no existe en Hogar y Despacho."><meta property="og:url" content="https://hogarydespacho.es/404.html"><meta property="og:image" content="https://hogarydespacho.es/og-default.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Página no encontrada · Hogar y Despacho"><meta name="twitter:description" content="Esta página no existe en Hogar y Despacho."><meta name="twitter:image" content="https://hogarydespacho.es/og-default.svg"><script>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
+
+  // Consent Mode v2: todo denegado por defecto, antes de cargar gtag.js
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+
+  // Elección guardada (localStorage 'cookie-consent', caducidad 12 meses)
+  window.cookieConsent = (function () {
+    var KEY = 'cookie-consent';
+    var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+    function read() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        var data = JSON.parse(raw);
+        if (!data || (data.value !== 'granted' && data.value !== 'denied')) return null;
+        var t = Date.parse(data.date);
+        if (!t || Date.now() - t > MAX_AGE || t - Date.now() > 24 * 60 * 60 * 1000) {
+          localStorage.removeItem(KEY);
+          return null;
+        }
+        return data.value;
+      } catch (e) { return null; }
+    }
+    function save(value) {
+      try { localStorage.setItem(KEY, JSON.stringify({ value: value, date: new Date().toISOString() })); } catch (e) {}
+    }
+    function clearGaCookies() {
+      var host = location.hostname;
+      var parts = host.split('.');
+      var base = parts.length > 1 ? parts.slice(-2).join('.') : host;
+      var domains = ['', host, '.' + host, base, '.' + base];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat)/.test(name)) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    function apply(value) {
+      window.gtag('consent', 'update', {
+        analytics_storage: value === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      if (value !== 'granted') clearGaCookies();
+    }
+    return { read: read, save: save, apply: apply, clearGaCookies: clearGaCookies };
+  })();
+
+  if (window.cookieConsent.read() === 'granted') {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-7HSSP0R88G"></script><script>(function(){const GA_MEASUREMENT_ID = "G-7HSSP0R88G";
+
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID);
 
@@ -26,4 +86,47 @@
       transport_type: 'beacon'
     });
   }, true);
-})();</script><meta name="p:domain_verify" content="0f20b982ae0f07341c5a1b3a2e9bf7bd"><link rel="stylesheet" href="/_astro/BaseLayout.CHwuUOWz.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="/" aria-label="Hogar y Despacho · Inicio"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1E3A32"></rect><path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"></path><path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"></path><path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"></path><path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"></path><path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"></path></svg><span class="brand-text"><span class="brand-name">Hogar y Despacho</span><span class="brand-kicker">Interiorismo &amp; ergonomía · España</span></span></a><nav class="nav nav-desktop" aria-label="Principal"><a href="/sillas-ergonomicas/">Sillas ergonómicas</a><a href="/escritorios-elevables/">Escritorios elevables</a><a href="/iluminacion-monitores/">Luz y monitores</a><a href="/espacios-pequenos/">Espacios pequeños</a><a href="/hogar-adaptado/">Hogar adaptado</a><a href="/herramientas/">Herramientas</a><a href="/como-analizamos/">Método</a></nav><details class="nav-mobile"><summary aria-label="Abrir menú"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-label">Menú</span></summary><nav class="nav-drawer" aria-label="Principal (móvil)"><a href="/sillas-ergonomicas/">Sillas ergonómicas</a><a href="/escritorios-elevables/">Escritorios elevables</a><a href="/iluminacion-monitores/">Luz y monitores</a><a href="/espacios-pequenos/">Espacios pequeños</a><a href="/hogar-adaptado/">Hogar adaptado</a><a href="/herramientas/">Herramientas</a><a href="/como-analizamos/">Método</a></nav></details></div></header><main id="contenido"><div class="wrap page-intro"><p class="kicker">Error 404</p><h1>Esta página no está en el plano.</h1><p class="lede">Puede que el enlace haya cambiado o que la guía aún no exista.</p><div class="cta-row"><a class="btn" href="/">Volver a la portada</a><a class="btn secondary" href="/herramientas/">Ir a las herramientas</a></div></div></main><footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><svg class xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#27483E"></rect><path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"></path><path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"></path><path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"></path><path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"></path><path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"></path></svg><span>Hogar y Despacho</span></div><p class="muted">Escribimos para casas reales en España: habitaciones de 8–10 m², radiadores bajo la ventana, sillas que prometen más de lo que regulan y mesas que tambalean a 120 cm.</p></div><div><h2>Cuadernos</h2><ul><li><a href="/sillas-ergonomicas/">Sillas ergonómicas</a></li><li><a href="/escritorios-elevables/">Escritorios elevables</a></li><li><a href="/iluminacion-monitores/">Luz y monitores</a></li><li><a href="/espacios-pequenos/">Espacios pequeños</a></li><li><a href="/hogar-adaptado/">Hogar adaptado</a></li><li><a href="/herramientas/calculadora-ergonomica/">Calculadora ergonómica</a></li><li><a href="/herramientas/selector-silla/">Selector de silla</a></li></ul></div><div><h2>Transparencia</h2><ul><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/politica-afiliados/">Política de afiliados</a></li><li><a href="/como-analizamos/">Cómo analizamos</a></li></ul></div></div><div class="wrap legal-mini"><p>Participamos en el Programa de Afiliados de Amazon EU, un programa de publicidad para afiliados diseñado para ofrecer a sitios web un modo de obtener comisiones por publicidad, publicitando e incluyendo enlaces a Amazon.es. Como Afiliado de Amazon, percibimos ingresos por las compras adscritas que cumplen los requisitos aplicables. El precio que pagas no cambia.</p><p>© 2026 hogarydespacho.es. Las medidas de las herramientas son orientativas, no un diagnóstico clínico.</p></div></footer></body></html>
+})();</script><meta name="p:domain_verify" content="0f20b982ae0f07341c5a1b3a2e9bf7bd"><link rel="stylesheet" href="/_astro/BaseLayout.Do8aCX7s.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="/" aria-label="Hogar y Despacho · Inicio"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1E3A32"></rect><path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"></path><path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"></path><path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"></path><path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"></path><path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"></path></svg><span class="brand-text"><span class="brand-name">Hogar y Despacho</span><span class="brand-kicker">Interiorismo &amp; ergonomía · España</span></span></a><nav class="nav nav-desktop" aria-label="Principal"><a href="/sillas-ergonomicas/">Sillas ergonómicas</a><a href="/escritorios-elevables/">Escritorios elevables</a><a href="/iluminacion-monitores/">Luz y monitores</a><a href="/espacios-pequenos/">Espacios pequeños</a><a href="/hogar-adaptado/">Hogar adaptado</a><a href="/herramientas/">Herramientas</a><a href="/como-analizamos/">Método</a></nav><details class="nav-mobile"><summary aria-label="Abrir menú"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-label">Menú</span></summary><nav class="nav-drawer" aria-label="Principal (móvil)"><a href="/sillas-ergonomicas/">Sillas ergonómicas</a><a href="/escritorios-elevables/">Escritorios elevables</a><a href="/iluminacion-monitores/">Luz y monitores</a><a href="/espacios-pequenos/">Espacios pequeños</a><a href="/hogar-adaptado/">Hogar adaptado</a><a href="/herramientas/">Herramientas</a><a href="/como-analizamos/">Método</a></nav></details></div></header><main id="contenido"><div class="wrap page-intro"><p class="kicker">Error 404</p><h1>Esta página no está en el plano.</h1><p class="lede">Puede que el enlace haya cambiado o que la guía aún no exista.</p><div class="cta-row"><a class="btn" href="/">Volver a la portada</a><a class="btn secondary" href="/herramientas/">Ir a las herramientas</a></div></div></main><footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><svg class xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#27483E"></rect><path d="M13 52V29a19 19 0 0 1 38 0v23" fill="none" stroke="#F4EBDD" stroke-width="2.2"></path><path d="M18 52V30a14 14 0 0 1 28 0v22" fill="none" stroke="#C05E3C" stroke-width="1.1" opacity=".9"></path><path d="M22 44V25.5M30.5 44V25.5M22 34.8h8.5" stroke="#F4EBDD" stroke-width="2.6" stroke-linecap="square"></path><path d="M35.5 44V25.5h3.2c5.2 0 8.1 3.6 8.1 9.2s-2.9 9.3-8.1 9.3z" fill="none" stroke="#E8A183" stroke-width="2.6" stroke-linejoin="round"></path><path d="M13 52h38" stroke="#C05E3C" stroke-width="2.2" stroke-linecap="round"></path></svg><span>Hogar y Despacho</span></div><p class="muted">Escribimos para casas reales en España: habitaciones de 8–10 m², radiadores bajo la ventana, sillas que prometen más de lo que regulan y mesas que tambalean a 120 cm.</p></div><div><h2>Cuadernos</h2><ul><li><a href="/sillas-ergonomicas/">Sillas ergonómicas</a></li><li><a href="/escritorios-elevables/">Escritorios elevables</a></li><li><a href="/iluminacion-monitores/">Luz y monitores</a></li><li><a href="/espacios-pequenos/">Espacios pequeños</a></li><li><a href="/hogar-adaptado/">Hogar adaptado</a></li><li><a href="/herramientas/calculadora-ergonomica/">Calculadora ergonómica</a></li><li><a href="/herramientas/selector-silla/">Selector de silla</a></li></ul></div><div><h2>Transparencia</h2><ul><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/politica-afiliados/">Política de afiliados</a></li><li><a href="/como-analizamos/">Cómo analizamos</a></li><li><button type="button" class="cookie-settings-link" data-cookie-settings>Configurar cookies</button></li></ul></div></div><div class="wrap legal-mini"><p>Participamos en el Programa de Afiliados de Amazon EU, un programa de publicidad para afiliados diseñado para ofrecer a sitios web un modo de obtener comisiones por publicidad, publicitando e incluyendo enlaces a Amazon.es. Como Afiliado de Amazon, percibimos ingresos por las compras adscritas que cumplen los requisitos aplicables. El precio que pagas no cambia.</p><p>© 2026 hogarydespacho.es. Las medidas de las herramientas son orientativas, no un diagnóstico clínico.</p></div></footer><div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Aviso de cookies" aria-describedby="cookie-banner-text" hidden><div class="cookie-banner-inner"><p id="cookie-banner-text">Usamos Google Analytics para saber qué guías se leen y qué enlaces a Amazon se pulsan. Solo deja cookies si pulsas «Aceptar».<a href="/privacidad/#cookies">Más información sobre cookies</a></p><div class="cookie-banner-actions"><button type="button" data-cookie-choice="denied">Rechazar</button><button type="button" data-cookie-choice="granted">Aceptar</button></div></div></div><script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    var cc = window.cookieConsent;
+    if (!banner || !cc) return;
+    var opener = null;
+
+    function show(focus, from) {
+      banner.hidden = false;
+      opener = from || null;
+      if (focus) {
+        var first = banner.querySelector('button[data-cookie-choice]');
+        if (first) first.focus({ preventScroll: true });
+      }
+    }
+    function hide() {
+      banner.hidden = true;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    if (!cc.read()) show(false, null);
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-cookie-choice]') : null;
+      if (!btn) return;
+      var value = btn.getAttribute('data-cookie-choice');
+      cc.save(value);
+      cc.apply(value);
+      hide();
+    });
+
+    banner.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && cc.read()) hide();
+    });
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+      if (!trigger) return;
+      e.preventDefault();
+      show(true, trigger);
+    });
+  })();
+</script></body></html>
