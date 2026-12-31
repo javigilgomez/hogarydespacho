@@ -1,0 +1,113 @@
+---
+// Aviso de cookies (LSSI art. 22.2, guía AEPD 2023, RGPD) sobre Google Consent Mode v2.
+// La lógica de consentimiento vive en GoogleAnalytics.astro (window.cookieConsent).
+---
+
+<div
+  id="cookie-banner"
+  class="cookie-banner"
+  role="dialog"
+  aria-label="Aviso de cookies"
+  aria-describedby="cookie-banner-text"
+  hidden
+>
+  <div class="cookie-banner-inner">
+    <p id="cookie-banner-text">
+      Usamos Google Analytics para saber qué guías se leen y qué enlaces a Amazon se pulsan. Solo deja cookies si pulsas «Aceptar».
+      <a href="/privacidad/#cookies">Más información sobre cookies</a>
+    </p>
+    <div class="cookie-banner-actions">
+      <button type="button" data-cookie-choice="denied">Rechazar</button>
+      <button type="button" data-cookie-choice="granted">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .cookie-banner[hidden] { display: none !important; }
+  .cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px));
+  }
+  .cookie-banner-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .6rem 1.25rem;
+    flex-wrap: wrap;
+  }
+  .cookie-banner p { margin: 0; flex: 1 1 18rem; line-height: 1.45; }
+  .cookie-banner-actions { display: flex; gap: .5rem; flex: 0 0 auto; }
+  .cookie-banner button {
+    min-height: 40px;
+    min-width: 6.75rem;
+    padding: .45rem 1.1rem;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  @media (max-width: 560px) {
+    .cookie-banner { padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom, 0px)); }
+    .cookie-banner p { font-size: .82rem; flex-basis: 100%; }
+    .cookie-banner-actions { width: 100%; }
+    .cookie-banner button { flex: 1 1 0; }
+  }
+
+  .cookie-banner { background: #faf7f2; color: #1f2421; border-top: 3px solid #c05e3c; font-family: 'Inter Variable', 'Inter', system-ui, sans-serif; box-shadow: 0 -10px 30px -18px rgba(30,58,50,.45); }
+  .cookie-banner p { font-size: .9rem; }
+  .cookie-banner a { color: #9c4729; text-decoration: underline; text-underline-offset: 2px; }
+  .cookie-banner button { font-family: 'Inter Variable', 'Inter', system-ui, sans-serif; font-size: .88rem; font-weight: 600; border-radius: 999px; border: 1.5px solid #1e3a32; background: #1e3a32; color: #f6f0e6; }
+  .cookie-banner button:hover { background: #c05e3c; border-color: #c05e3c; color: #ffffff; }
+  .cookie-banner button:focus-visible, .cookie-banner a:focus-visible { outline: 2px solid #c05e3c; outline-offset: 2px; }
+  .cookie-settings-link { font: inherit; color: #f6f0e6; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .cookie-settings-link:hover { color: #f0b394; }
+</style>
+
+<script is:inline>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    var cc = window.cookieConsent;
+    if (!banner || !cc) return;
+    var opener = null;
+
+    function show(focus, from) {
+      banner.hidden = false;
+      opener = from || null;
+      if (focus) {
+        var first = banner.querySelector('button[data-cookie-choice]');
+        if (first) first.focus({ preventScroll: true });
+      }
+    }
+    function hide() {
+      banner.hidden = true;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    if (!cc.read()) show(false, null);
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-cookie-choice]') : null;
+      if (!btn) return;
+      var value = btn.getAttribute('data-cookie-choice');
+      cc.save(value);
+      cc.apply(value);
+      hide();
+    });
+
+    banner.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && cc.read()) hide();
+    });
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+      if (!trigger) return;
+      e.preventDefault();
+      show(true, trigger);
+    });
+  })();
+</script>
