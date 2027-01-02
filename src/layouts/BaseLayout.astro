@@ -12,10 +12,11 @@ interface Props {
   description: string;
   canonicalPath: string;
   type?: 'website' | 'article';
+  image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, canonicalPath, type, jsonLd } = Astro.props;
+const { title, description, canonicalPath, type, image, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
@@ -31,6 +32,7 @@ const { title, description, canonicalPath, type, jsonLd } = Astro.props;
       description={description}
       canonicalPath={canonicalPath}
       type={type}
+      image={image}
       jsonLd={jsonLd}
     />
     <GoogleAnalytics />

@@ -13,36 +13,46 @@ const title = 'Regalos de Reyes para el despacho en casa, de última hora y por 
 const description =
   'Ideas de regalo de Reyes para quien teletrabaja: bandeja de cables, manta lumbar, brazo de monitor, alfombrilla de fieltro, reposapiés, atril y lámpara de escritorio, ordenados por presupuesto.';
 
-type Gift = { name: string; asin: string; why: string; who: string };
+type Gift = { name: string; asin: string; why: string; who: string; img: string; alt: string };
 
 const under30: Gift[] = [
   {
     name: 'Bandeja de cables sin taladro',
     asin: 'B0DWMXMSDS',
+    img: 'bandeja-cables',
+    alt: 'Dibujo de una bandeja de cables colgada bajo el tablero con la regleta dentro',
     why: 'Bandeja que se sujeta bajo el tablero sin agujeros y esconde la regleta y los cargadores. El suelo queda libre para los pies.',
     who: 'Para quien tiene la regleta en el suelo y los cables cruzando las piernas.',
   },
   {
     name: 'Manta eléctrica lumbar 30 × 60 cm',
     asin: 'B0DDXL8RFN',
+    img: 'manta-lumbar',
+    alt: 'Dibujo de una manta eléctrica lumbar con su mando y líneas de calor',
     why: 'Almohadilla térmica con seis niveles y temporizador de cuatro horas, para la zona lumbar o las piernas. Gasta menos que subir la calefacción de toda la casa.',
     who: 'Para quien teletrabaja en una habitación fría en enero.',
   },
   {
     name: 'SONGMICS carro de almacenamiento de 4 niveles',
     asin: 'B07W8GFTFQ',
+    img: 'carro-almacenaje',
+    alt: 'Dibujo de un carro estrecho de cuatro niveles con ruedas',
     why: 'Carro estrecho de 40 × 13 × 86 cm con ruedas. Cabe entre la mesa y la pared y recoge carpetas, cuadernos y material de oficina.',
     who: 'Para quien trabaja en un rincón pequeño y tiene papeles apilados en la mesa.',
   },
   {
     name: 'HUANUO brazo de monitor 13–32"',
     asin: 'B0DFQ7ZLY8',
+    img: 'brazo-monitor',
+    alt: 'Dibujo de un monitor sujeto por un brazo articulado sobre la mesa',
     why: 'Brazo para monitores de 13 a 32 pulgadas y hasta 8 kg, con anclaje VESA 75/100. Sube la pantalla a la altura de los ojos y libera el tablero que ocupa la peana.',
     who: 'Para quien mira la pantalla desde arriba porque el monitor queda bajo.',
   },
   {
     name: 'Alfombrilla de escritorio de fieltro 100 × 43 cm',
     asin: 'B0BVV9KBTZ',
+    img: 'alfombrilla-fieltro',
+    alt: 'Dibujo de una alfombrilla de fieltro con teclado y ratón encima',
     why: 'Base de fieltro para teclado y ratón que protege la mesa y da una superficie cálida al tacto en invierno.',
     who: 'Para quien tiene una mesa de madera o cristal y quiere un escritorio más ordenado.',
   },
@@ -52,12 +62,16 @@ const under50: Gift[] = [
   {
     name: 'Reposapiés ergonómico ajustable',
     asin: 'B09T3RPBRV',
+    img: 'reposapies',
+    alt: 'Dibujo de un reposapiés inclinado con dos pies apoyados',
     why: 'Reposapiés con altura e inclinación regulables. Ayuda a apoyar bien los pies cuando la silla queda alta respecto a la mesa.',
     who: 'Para quien mide menos de 165 cm o no llega a apoyar los pies en el suelo.',
   },
   {
     name: 'Relaxdays organizador de escritorio de bambú con 2 cajones',
     asin: 'B09S6TVJGT',
+    img: 'organizador-bambu',
+    alt: 'Dibujo de un organizador de escritorio de madera con dos cajones y bolígrafos',
     why: 'Mueble de bambú y MDF de 14 × 33 × 21 cm con dos cajones y huecos superiores para bolígrafos y notas.',
     who: 'Para quien tiene el material de oficina repartido por el tablero.',
   },
@@ -67,18 +81,24 @@ const from50: Gift[] = [
   {
     name: 'Lámpara de escritorio LED con abrazadera, 18 W',
     asin: 'B08J7SNSMY',
+    img: 'lampara-escritorio',
+    alt: 'Dibujo de una lámpara de escritorio con abrazadera iluminando la mesa',
     why: 'Lámpara tipo arquitecto con abrazadera, brillo regulable y temperatura de color ajustable. Ilumina la mesa sin ocupar sitio con la base.',
     who: 'Para quien trabaja o estudia de noche y tiene poca luz en la habitación.',
   },
   {
     name: 'HUANUO soporte doble para monitores 13–32"',
     asin: 'B07ZNGT8K4',
+    img: 'soporte-doble',
+    alt: 'Dibujo de un soporte con dos monitores sobre la mesa',
     why: 'Un solo soporte con dos brazos para pantallas de 13 a 32 pulgadas, con ajuste de altura, inclinación y giro.',
     who: 'Para quien trabaja con dos monitores y quiere recuperar el espacio de las dos peanas.',
   },
   {
     name: 'SONGMICS archivador móvil de 3 cajones',
     asin: 'B0895HFSP8',
+    img: 'archivador-movil',
+    alt: 'Dibujo de un archivador de tres cajones con ruedas',
     why: 'Cajonera de acero con ruedas y cerradura para guardar documentos bajo el escritorio.',
     who: 'Para quien maneja muchos papeles y quiere cerrarlos con llave.',
   },
@@ -110,6 +130,7 @@ const crumbs = [
   description={description}
   canonicalPath={path}
   type="article"
+  image="/images/reyes/hero-reyes.jpg"
   jsonLd={[
     articleSchema({
       title,
@@ -128,6 +149,15 @@ const crumbs = [
       <p class="kicker">Regalos de Reyes · Última hora</p>
       <h1>Regalos de Reyes para el despacho en casa</h1>
     </header>
+
+    <EditorialPhoto
+      src="/images/reyes/hero-reyes.jpg"
+      alt="Regalo envuelto en papel crema con lazo terracota sobre un escritorio verde oscuro junto a un monitor, una lámpara, una libreta y una taza, con nieve en la ventana"
+      caption="Despacho en casa · Un buen regalo resuelve una molestia concreta del día a día"
+      eager
+      width={1280}
+      height={720}
+    />
 
     <section class="block reyes-lead" id="eleccion-rapida">
       <p class="kicker">Si solo regalas una cosa</p>
@@ -167,10 +197,19 @@ const crumbs = [
     </div>
 
     <section class="reyes-group" id="menos-de-30">
-      <h2>Menos de 30 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 30 €</h2>
       <ul class="reyes-list">
         {under30.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
             <p>{g.why}</p>
             <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -186,10 +225,19 @@ const crumbs = [
     </section>
 
     <section class="reyes-group" id="menos-de-50">
-      <h2>Menos de 50 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 50 €</h2>
       <ul class="reyes-list">
         {under50.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
             <p>{g.why}</p>
             <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -200,10 +248,19 @@ const crumbs = [
     </section>
 
     <section class="reyes-group" id="de-50-a-150">
-      <h2>De 50 a 150 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />De 50 a 150 €</h2>
       <ul class="reyes-list">
         {from50.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
             <p>{g.why}</p>
             <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -217,11 +274,6 @@ const crumbs = [
       </p>
     </section>
 
-    <EditorialPhoto
-      src="/images/hero-despacho.jpg"
-      alt="Despacho en casa luminoso con mesa de roble, silla ergonómica, lámpara de cerámica y olivo de interior"
-      caption="Despacho en casa · Un buen regalo resuelve una molestia concreta del día a día"
-    />
 
     <section class="block ink" id="cuando-no-regalar">
       <h2>Qué evitar al regalar para el despacho</h2>
@@ -297,5 +349,25 @@ const crumbs = [
     .reyes-list {
       grid-template-columns: 1fr 1fr;
     }
+  }
+  .reyes-h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .reyes-badge {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .reyes-dibujo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 0 0.8rem;
+    background: #f4ebdd;
   }
 </style>

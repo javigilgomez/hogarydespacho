@@ -6,6 +6,7 @@ interface Props {
   description: string;
   canonicalPath: string;
   type?: 'website' | 'article';
+  image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -14,12 +15,13 @@ const {
   description,
   canonicalPath,
   type = 'website',
+  image = '/og-default.jpg',
   jsonLd,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, site.url).toString();
 const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
-const ogImage = new URL('/og-default.jpg', site.url).toString();
+const ogImage = new URL(image, site.url).toString();
 const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
