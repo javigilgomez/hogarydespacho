@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { socialUrls } from '../config/social';
 
 export function websiteSchema() {
   return {
@@ -12,6 +13,7 @@ export function websiteSchema() {
       '@type': 'Organization',
       name: site.name,
       url: site.url,
+      sameAs: socialUrls,
     },
   };
 }
