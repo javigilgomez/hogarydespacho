@@ -1,0 +1,301 @@
+---
+import EditorialPhoto from '../../components/EditorialPhoto.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateNotice from '../../components/AffiliateNotice.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import Faq from '../../components/Faq.astro';
+import { amazonLinkAttrs, amazonProductUrl } from '../../config/site';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const path = '/rebajas-enero/regalos-reyes-despacho-casa/';
+const title = 'Regalos de Reyes para el despacho en casa, de última hora y por presupuesto';
+const description =
+  'Ideas de regalo de Reyes para quien teletrabaja: bandeja de cables, manta lumbar, brazo de monitor, alfombrilla de fieltro, reposapiés, atril y lámpara de escritorio, ordenados por presupuesto.';
+
+type Gift = { name: string; asin: string; why: string; who: string };
+
+const under30: Gift[] = [
+  {
+    name: 'Bandeja de cables sin taladro',
+    asin: 'B0DWMXMSDS',
+    why: 'Bandeja que se sujeta bajo el tablero sin agujeros y esconde la regleta y los cargadores. El suelo queda libre para los pies.',
+    who: 'Para quien tiene la regleta en el suelo y los cables cruzando las piernas.',
+  },
+  {
+    name: 'Manta eléctrica lumbar 30 × 60 cm',
+    asin: 'B0DDXL8RFN',
+    why: 'Almohadilla térmica con seis niveles y temporizador de cuatro horas, para la zona lumbar o las piernas. Gasta menos que subir la calefacción de toda la casa.',
+    who: 'Para quien teletrabaja en una habitación fría en enero.',
+  },
+  {
+    name: 'SONGMICS carro de almacenamiento de 4 niveles',
+    asin: 'B07W8GFTFQ',
+    why: 'Carro estrecho de 40 × 13 × 86 cm con ruedas. Cabe entre la mesa y la pared y recoge carpetas, cuadernos y material de oficina.',
+    who: 'Para quien trabaja en un rincón pequeño y tiene papeles apilados en la mesa.',
+  },
+  {
+    name: 'HUANUO brazo de monitor 13–32"',
+    asin: 'B0DFQ7ZLY8',
+    why: 'Brazo para monitores de 13 a 32 pulgadas y hasta 8 kg, con anclaje VESA 75/100. Sube la pantalla a la altura de los ojos y libera el tablero que ocupa la peana.',
+    who: 'Para quien mira la pantalla desde arriba porque el monitor queda bajo.',
+  },
+  {
+    name: 'Alfombrilla de escritorio de fieltro 100 × 43 cm',
+    asin: 'B0BVV9KBTZ',
+    why: 'Base de fieltro para teclado y ratón que protege la mesa y da una superficie cálida al tacto en invierno.',
+    who: 'Para quien tiene una mesa de madera o cristal y quiere un escritorio más ordenado.',
+  },
+];
+
+const under50: Gift[] = [
+  {
+    name: 'Reposapiés ergonómico ajustable',
+    asin: 'B09T3RPBRV',
+    why: 'Reposapiés con altura e inclinación regulables. Ayuda a apoyar bien los pies cuando la silla queda alta respecto a la mesa.',
+    who: 'Para quien mide menos de 165 cm o no llega a apoyar los pies en el suelo.',
+  },
+  {
+    name: 'Relaxdays organizador de escritorio de bambú con 2 cajones',
+    asin: 'B09S6TVJGT',
+    why: 'Mueble de bambú y MDF de 14 × 33 × 21 cm con dos cajones y huecos superiores para bolígrafos y notas.',
+    who: 'Para quien tiene el material de oficina repartido por el tablero.',
+  },
+];
+
+const from50: Gift[] = [
+  {
+    name: 'Lámpara de escritorio LED con abrazadera, 18 W',
+    asin: 'B08J7SNSMY',
+    why: 'Lámpara tipo arquitecto con abrazadera, brillo regulable y temperatura de color ajustable. Ilumina la mesa sin ocupar sitio con la base.',
+    who: 'Para quien trabaja o estudia de noche y tiene poca luz en la habitación.',
+  },
+  {
+    name: 'HUANUO soporte doble para monitores 13–32"',
+    asin: 'B07ZNGT8K4',
+    why: 'Un solo soporte con dos brazos para pantallas de 13 a 32 pulgadas, con ajuste de altura, inclinación y giro.',
+    who: 'Para quien trabaja con dos monitores y quiere recuperar el espacio de las dos peanas.',
+  },
+  {
+    name: 'SONGMICS archivador móvil de 3 cajones',
+    asin: 'B0895HFSP8',
+    why: 'Cajonera de acero con ruedas y cerradura para guardar documentos bajo el escritorio.',
+    who: 'Para quien maneja muchos papeles y quiere cerrarlos con llave.',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Qué regalo sirve para alguien que teletrabaja si no sé qué tiene en su mesa?',
+    a: 'Los accesorios pequeños funcionan bien sin conocer su equipo: una bandeja de cables, una alfombrilla de fieltro o una manta lumbar se adaptan a casi cualquier mesa. Un brazo de monitor necesita que la pantalla tenga anclaje VESA, así que conviene comprobarlo antes.',
+  },
+  {
+    q: '¿Llega a tiempo para Reyes si lo pido estos días?',
+    a: 'Depende del vendedor, del producto y de tu dirección. Mira la fecha de entrega que muestra la ficha de Amazon.es antes de pagar y, si no llega antes del 6 de enero, elige otra opción.',
+  },
+  {
+    q: '¿Un brazo de monitor vale para cualquier pantalla?',
+    a: 'Vale si la pantalla tiene los cuatro agujeros del anclaje VESA 75 × 75 o 100 × 100 mm en la parte trasera y pesa menos del máximo que admite el brazo. Algunos monitores y muchos portátiles no lo tienen.',
+  },
+];
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Regalos de Reyes', path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  type="article"
+  jsonLd={[
+    articleSchema({
+      title,
+      description,
+      path,
+      datePublished: '2027-01-02',
+      dateModified: '2027-01-02',
+    }),
+    breadcrumbSchema(crumbs),
+    faqSchema(faq),
+  ]}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { label: 'Regalos de Reyes' }]} />
+  <article class="wrap article reyes">
+    <header class="article-header">
+      <p class="kicker">Regalos de Reyes · Última hora</p>
+      <h1>Regalos de Reyes para el despacho en casa</h1>
+    </header>
+
+    <section class="block reyes-lead" id="eleccion-rapida">
+      <p class="kicker">Si solo regalas una cosa</p>
+      <p>
+        El <strong>brazo de monitor HUANUO</strong> sube la pantalla a la altura
+        de los ojos y deja libre el hueco de la peana. Es un regalo útil para
+        casi cualquiera que pase horas delante del ordenador.
+      </p>
+      <div class="cta-row">
+        <AmazonCta asin="B0DFQ7ZLY8" label="Ver brazo HUANUO en Amazon.es" />
+      </div>
+      <p class="reyes-delivery">
+        <strong>Comprueba la fecha de entrega en Amazon antes de comprar.</strong>
+        Reyes es el martes 6 de enero.
+      </p>
+      <nav class="reyes-jump" aria-label="Ir a un presupuesto">
+        <a href="#menos-de-30">Menos de 30 €</a>
+        <a href="#menos-de-50">Menos de 50 €</a>
+        <a href="#de-50-a-150">De 50 a 150 €</a>
+      </nav>
+    </section>
+
+    <div class="prose">
+      <p>
+        Para acertar con un regalo de despacho, piensa en qué le molesta a esa
+        persona al final del día: frío en los pies, cables por medio, la pantalla
+        baja o papeles por todas partes. Aquí van diez ideas ordenadas por lo que
+        cuestan, con el motivo y para quién encaja cada una. Los tramos salen del
+        precio que mostraba cada ficha de Amazon.es el 2 de enero de 2027; pueden
+        cambiar, así que confírmalo en la ficha.
+      </p>
+      <p>
+        Si buscas equipar tu propio despacho, la{' '}
+        <a href="/rebajas-enero/equipar-despacho-casa-rebajas-enero/">guía de rebajas de enero</a>{' '}
+        ordena silla, mesa y accesorios por presupuesto.
+      </p>
+    </div>
+
+    <section class="reyes-group" id="menos-de-30">
+      <h2>Menos de 30 €</h2>
+      <ul class="reyes-list">
+        {under30.map((g) => (
+          <li class="reyes-item">
+            <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <div class="cta-row"><AmazonCta asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+          </li>
+        ))}
+      </ul>
+      <p class="prose">
+        Si el brazo es para dos pantallas, mira el soporte doble del tramo de 50 a 150 €.
+        Las medidas y compatibilidades están en la{' '}
+        <a href="/iluminacion-monitores/brazos-monitor-barras-luz-escritorio/">guía de brazos de monitor y barras de luz</a>.
+      </p>
+    </section>
+
+    <section class="reyes-group" id="menos-de-50">
+      <h2>Menos de 50 €</h2>
+      <ul class="reyes-list">
+        {under50.map((g) => (
+          <li class="reyes-item">
+            <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <div class="cta-row"><AmazonCta asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="reyes-group" id="de-50-a-150">
+      <h2>De 50 a 150 €</h2>
+      <ul class="reyes-list">
+        {from50.map((g) => (
+          <li class="reyes-item">
+            <h3><a href={amazonProductUrl(g.asin)} {...amazonLinkAttrs}>{g.name}</a></h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <div class="cta-row"><AmazonCta asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+          </li>
+        ))}
+      </ul>
+      <p class="prose">
+        Antes de regalar una cajonera, mide el hueco bajo la mesa con la{' '}
+        <a href="/espacios-pequenos/mejores-cajoneras-organizadores-bajo-escritorio/">guía de cajoneras bajo escritorio</a>.
+      </p>
+    </section>
+
+    <EditorialPhoto
+      src="/images/hero-despacho.jpg"
+      alt="Despacho en casa luminoso con mesa de roble, silla ergonómica, lámpara de cerámica y olivo de interior"
+      caption="Despacho en casa · Un buen regalo resuelve una molestia concreta del día a día"
+    />
+
+    <section class="block ink" id="cuando-no-regalar">
+      <h2>Qué evitar al regalar para el despacho</h2>
+      <ul>
+        <li>
+          <strong>Una silla sin conocer su estatura:</strong> una silla que no se
+          ajusta a quien la usa acaba en una esquina. Si quieres regalar una,
+          mejor una tarjeta regalo para que la elija.
+        </li>
+        <li>
+          <strong>Un brazo sin comprobar el anclaje VESA:</strong> algunas
+          pantallas no tienen los agujeros traseros para el soporte.
+        </li>
+        <li>
+          <strong>Muebles grandes sin medir el hueco:</strong> una cajonera que
+          no cabe bajo la mesa es difícil de devolver.
+        </li>
+      </ul>
+    </section>
+
+    <Faq items={faq} />
+    <AffiliateNotice />
+  </article>
+</BaseLayout>
+
+<style>
+  .reyes h1 {
+    font-size: clamp(1.9rem, 7vw, 3rem);
+    margin-bottom: 0.8rem;
+  }
+  .reyes-delivery {
+    margin: 0.7rem 0 0;
+    font-size: 0.95rem;
+  }
+  .reyes-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .reyes-jump a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .reyes-group {
+    margin-top: 2rem;
+    scroll-margin-top: 5rem;
+  }
+  .reyes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .reyes-item {
+    border: 1px solid rgba(30, 58, 47, 0.16);
+    border-radius: 14px;
+    padding: 1rem 1.1rem 0.3rem;
+    background: #fffdf9;
+  }
+  .reyes-item h3 {
+    margin: 0 0 0.4rem;
+  }
+  .reyes-who {
+    font-size: 0.95rem;
+  }
+  @media (min-width: 820px) {
+    .reyes-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
