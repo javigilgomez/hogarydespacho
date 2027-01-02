@@ -19,7 +19,7 @@ const {
 
 const canonical = new URL(canonicalPath, site.url).toString();
 const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
-const ogImage = new URL('/og-default.svg', site.url).toString();
+const ogImage = new URL('/og-default.jpg', site.url).toString();
 const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 

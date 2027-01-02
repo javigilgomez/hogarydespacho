@@ -642,10 +642,10 @@ td.num, th.num { font-family: var(--mono); font-size: 0.86rem; }
   justify-content: center;
   min-height: 3rem;
   padding: 0.55rem 1.4rem;
-  background: var(--terracota);
+  background: var(--terracota-oscura);
   color: #fff;
   text-decoration: none;
-  border: 1px solid var(--terracota);
+  border: 1px solid var(--terracota-oscura);
   border-radius: 999px;
   font-family: var(--sans);
   font-size: 0.95rem;
